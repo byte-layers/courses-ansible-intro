@@ -214,7 +214,7 @@ questions:
       - "Ansible a tout réinstallé"
       - "Seule la tâche copy a agi, car seul le fichier ne correspondait plus à l'état voulu"
       - "Ansible a détecté la dérive et l'a seulement signalée"
-      - "Le handler d'Apache s'est déclenché"
+      - "Ansible a redémarré Apache"
     correct: 2
     explanation: |
       Chaque tâche compare l'état voulu et l'état réel ; seule la page manquait. Ansible corrige

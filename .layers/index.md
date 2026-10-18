@@ -1,12 +1,12 @@
 ---
 title: "Ansible — premiers pas"
-description: "Découvrir Ansible en configurant des conteneurs Docker : inventaire, playbooks, idempotence, et une première idée des rôles"
+description: "Découvrir Ansible en configurant des conteneurs Docker : inventaire, playbooks, idempotence, variables et templates, secrets avec Ansible Vault, rôles"
 tags:
   - ansible
   - devops
   - lab
 difficulty: beginner
-duration: 150
+duration: 330
 introTitle: "Présentation"
 requires: "0.1.0"
 options:
@@ -57,6 +57,13 @@ par un nettoyage.
    `ping` vers un conteneur.
 2. **Premier playbook** : transformer un conteneur Debian nu en serveur web Apache, constater
    l'idempotence, et entrevoir les rôles.
+3. **Variables, facts, templates et handlers** : rendre le serveur paramétrable, générer sa
+   configuration, et ne recharger Apache que lorsqu'elle change.
+4. **Les secrets : Ansible Vault** : chiffrer un mot de passe dans les fichiers du projet, et
+   s'en servir pour protéger la page.
+5. **Structurer avec les rôles** : factoriser tout le serveur en rôle, comprendre la priorité des
+   variables, déclarer ses dépendances.
 
-Les chapitres suivants (variables et templates, Ansible Vault, rôles, Terraform face à Ansible,
-reverse proxy HAProxy, GitOps) arrivent dans les prochaines versions du cours.
+Les chapitres 2 à 5 construisent **le même projet**, dans `atelier/apache/`, sur le même
+conteneur : suivez-les dans l'ordre. Les chapitres suivants (Terraform face à Ansible, reverse
+proxy HAProxy, GitOps) arrivent dans les prochaines versions du cours.
