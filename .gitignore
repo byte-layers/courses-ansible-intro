@@ -1,0 +1,4 @@
+atelier/
+.DS_Store
+*.retry
+.vault-pass
