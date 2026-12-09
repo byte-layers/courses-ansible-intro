@@ -1,0 +1,6 @@
+site_title: "Mon site"
+admin_email: "ops@example.com"
+web_packages:
+  - apache2
+  - curl
+htpasswd_path: "/etc/apache2/.htpasswd"

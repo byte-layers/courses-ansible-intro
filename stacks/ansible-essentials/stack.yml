@@ -1,0 +1,31 @@
+title: "Les essentiels d'Ansible : du premier playbook à une machine dans le cloud"
+description: "Configurer des serveurs avec Ansible, sans agent : un premier playbook idempotent sur un conteneur, des variables et des templates, un secret chiffré avec Ansible Vault, des rôles réutilisables, puis une machine EC2 créée, configurée et détruite sur AWS, et la comparaison avec Terraform."
+level: intermediate
+tags: [ansible, configuration-management, docker, aws]
+prerequisites: "Savoir utiliser la ligne de commande, Git et SSH, connaître les bases de Docker (images, conteneurs), et avoir un compte AWS avec une clé d'accès pour le lab dans le cloud."
+layers:
+  - title: "Comprendre"
+    summary: "Ce qu'apporte l'infrastructure as code, et ce qu'est la gestion de configuration"
+    contents:
+      - { slug: infrastructure-as-code }
+      - { slug: configuration-management, role: read-first }
+  - title: "Premier playbook"
+    summary: "Comment Ansible exécute une tâche, puis un premier serveur web idempotent"
+    contents:
+      - { slug: ansible-execution-model }
+      - { slug: ansible-first-playbook, role: proof }
+  - title: "Paramétrer"
+    summary: "Variables, facts, boucles, conditions, templates et handlers"
+    contents:
+      - { slug: ansible-variables-templates, role: proof }
+  - title: "Secrets et structure"
+    summary: "Garder un secret hors de Git, chiffrer avec Vault, ranger le projet en rôles"
+    contents:
+      - { slug: secrets-management }
+      - { slug: ansible-vault }
+      - { slug: ansible-roles, role: proof }
+  - title: "Dans le cloud"
+    summary: "Terraform et Ansible face à face, puis une machine EC2 créée et configurée par Ansible"
+    contents:
+      - { slug: terraform-vs-ansible, role: read-first }
+      - { slug: ansible-aws-ec2, role: proof }

@@ -1,0 +1,22 @@
+# Changelog
+
+Un tag = une version publiée sur byte-layers.com.
+
+## 2026-12-09 — huit contenus du stack ansible-essentials, v1
+
+Tags `configuration-management/v1`, `ansible-execution-model/v1`, `secrets-management/v1`, `terraform-vs-ansible/v1`,
+`ansible-first-playbook/v1`, `ansible-variables-templates/v1`, `ansible-vault/v1`, `ansible-roles/v1`. Nouveaux contenus :
+relecture notée complète par un agent indépendant (grille v6) puis corrections, rejeu entier des labs 1 à 4 enchaînés
+depuis un dossier vide (0 échec hors échecs voulus, registres de gestes complets), scènes validées et capturées image
+par image. Notes avant corrections : bits 75 / 73,3 / 81,7 / 85 ; labs 80 / 76,7 / 73,7 / 77,2.
+
+Non publiés : `ansible-aws-ec2` (jamais rejoué sur AWS, clé absente ; deux captures à prendre) et le stack, qui
+l'inclut.
+
+## Stack ansible-essentials v1 — à venir
+
+Nouveau stack, tiré du J3-ANSIBLE de la formation GitOps (aelion-gitops-2606), plan et contrats validés par Boris le
+2026-12-09 (`lake/silver/2026-12-08-ansible-j3`). Quatre bits (`configuration-management`, `ansible-execution-model`,
+`secrets-management`, `terraform-vs-ansible`) et cinq labs (`ansible-first-playbook`, `ansible-variables-templates`,
+`ansible-vault`, `ansible-roles`, `ansible-aws-ec2`), au format « lab clé en main » : labs 1-2 donnés, 3-4 à
+compléter, 5 à écrire.

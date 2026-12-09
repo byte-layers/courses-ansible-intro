@@ -1,0 +1,1292 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "configuration-management",
+ "title": "La gestion de configuration",
+ "lang": "fr",
+ "kit": "plan",
+ "legend": [
+  {
+   "tone": "v",
+   "label": "état voulu"
+  },
+  {
+   "tone": "b",
+   "label": "outil"
+  },
+  {
+   "tone": "g",
+   "label": "conforme"
+  },
+  {
+   "tone": "r",
+   "label": "écart"
+  }
+ ],
+ "entities": [
+  {
+   "id": "a-want",
+   "kind": "node",
+   "at": [
+    -10,
+    -2
+   ],
+   "tone": "v",
+   "size": [
+    8.5,
+    6,
+    1
+   ],
+   "title": "état voulu",
+   "sub": "nginx, site.conf, démarré",
+   "detail": "Un fichier décrit ce que la machine **doit avoir** : un paquet installé, un fichier de configuration à jour, un service démarré."
+  },
+  {
+   "id": "a-tool",
+   "kind": "node",
+   "at": [
+    -10,
+    5
+   ],
+   "tone": "b",
+   "size": [
+    8.5,
+    3,
+    1
+   ],
+   "title": "outil de configuration",
+   "sub": "compare, puis corrige"
+  },
+  {
+   "id": "a-srv",
+   "kind": "layer",
+   "at": [
+    4,
+    1.5
+   ],
+   "tone": "n",
+   "size": [
+    9,
+    9.5,
+    1
+   ],
+   "title": "serveur",
+   "sub": "ce qui existe"
+  },
+  {
+   "id": "a-srv-pkg",
+   "kind": "node",
+   "at": [
+    0,
+    -2
+   ],
+   "tone": "r",
+   "size": [
+    7.5,
+    2.2,
+    1
+   ],
+   "in": "a-srv",
+   "title": "paquet nginx",
+   "sub": "absent"
+  },
+  {
+   "id": "a-srv-conf",
+   "kind": "node",
+   "at": [
+    0,
+    0.6
+   ],
+   "tone": "r",
+   "size": [
+    7.5,
+    2.2,
+    1
+   ],
+   "in": "a-srv",
+   "title": "site.conf",
+   "sub": "absent"
+  },
+  {
+   "id": "a-srv-svc",
+   "kind": "node",
+   "at": [
+    0,
+    3.2
+   ],
+   "tone": "r",
+   "size": [
+    7.5,
+    2.2,
+    1
+   ],
+   "in": "a-srv",
+   "title": "service nginx",
+   "sub": "arrêté"
+  },
+  {
+   "id": "b-want",
+   "kind": "node",
+   "at": [
+    -10,
+    0
+   ],
+   "tone": "v",
+   "size": [
+    8,
+    4,
+    1
+   ],
+   "title": "état voulu",
+   "sub": "nginx 1.26, site.conf"
+  },
+  {
+   "id": "b-tool",
+   "kind": "node",
+   "at": [
+    -10,
+    6
+   ],
+   "tone": "b",
+   "size": [
+    8,
+    2.6,
+    1
+   ],
+   "title": "outil de configuration"
+  },
+  {
+   "id": "b-hand",
+   "kind": "node",
+   "at": [
+    14,
+    -4
+   ],
+   "tone": "r",
+   "size": [
+    7,
+    2.6,
+    1
+   ],
+   "title": "geste à la main",
+   "sub": "une connexion, une retouche"
+  },
+  {
+   "id": "b-s1",
+   "kind": "layer",
+   "at": [
+    4,
+    -8.2
+   ],
+   "tone": "n",
+   "size": [
+    8.5,
+    7.8,
+    1
+   ],
+   "title": "serveur",
+   "sub": "web1"
+  },
+  {
+   "id": "b-s1-pkg",
+   "kind": "node",
+   "at": [
+    0,
+    -0.5
+   ],
+   "tone": "g",
+   "size": [
+    7,
+    2.2,
+    1
+   ],
+   "in": "b-s1",
+   "title": "nginx",
+   "sub": "1.26"
+  },
+  {
+   "id": "b-s1-conf",
+   "kind": "node",
+   "at": [
+    0,
+    2.2
+   ],
+   "tone": "g",
+   "size": [
+    7,
+    2.2,
+    1
+   ],
+   "in": "b-s1",
+   "title": "site.conf",
+   "sub": "à jour"
+  },
+  {
+   "id": "b-s2",
+   "kind": "layer",
+   "at": [
+    4,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    8.5,
+    7.8,
+    1
+   ],
+   "title": "serveur",
+   "sub": "web2"
+  },
+  {
+   "id": "b-s2-pkg",
+   "kind": "node",
+   "at": [
+    0,
+    -0.5
+   ],
+   "tone": "g",
+   "size": [
+    7,
+    2.2,
+    1
+   ],
+   "in": "b-s2",
+   "title": "nginx",
+   "sub": "1.26"
+  },
+  {
+   "id": "b-s2-conf",
+   "kind": "node",
+   "at": [
+    0,
+    2.2
+   ],
+   "tone": "g",
+   "size": [
+    7,
+    2.2,
+    1
+   ],
+   "in": "b-s2",
+   "title": "site.conf",
+   "sub": "à jour"
+  },
+  {
+   "id": "b-s3",
+   "kind": "layer",
+   "at": [
+    4,
+    8.2
+   ],
+   "tone": "n",
+   "size": [
+    8.5,
+    7.8,
+    1
+   ],
+   "title": "serveur",
+   "sub": "web3"
+  },
+  {
+   "id": "b-s3-pkg",
+   "kind": "node",
+   "at": [
+    0,
+    -0.5
+   ],
+   "tone": "g",
+   "size": [
+    7,
+    2.2,
+    1
+   ],
+   "in": "b-s3",
+   "title": "nginx",
+   "sub": "1.26"
+  },
+  {
+   "id": "b-s3-conf",
+   "kind": "node",
+   "at": [
+    0,
+    2.2
+   ],
+   "tone": "g",
+   "size": [
+    7,
+    2.2,
+    1
+   ],
+   "in": "b-s3",
+   "title": "site.conf",
+   "sub": "à jour"
+  },
+  {
+   "id": "c-prov",
+   "kind": "node",
+   "at": [
+    -10,
+    -5
+   ],
+   "tone": "b",
+   "size": [
+    8.5,
+    3,
+    1
+   ],
+   "title": "provisionnement",
+   "sub": "Terraform, Ansible ou un autre outil",
+   "detail": "Le **provisionnement** crée l'infrastructure : machines, réseaux, disques. C'est historiquement le métier de **Terraform**, qui garde la liste de ce qu'il a créé ; **Ansible** sait aussi le faire, avec ses modules pour chaque cloud."
+  },
+  {
+   "id": "c-conf",
+   "kind": "node",
+   "at": [
+    -10,
+    5
+   ],
+   "tone": "b",
+   "size": [
+    8.5,
+    3,
+    1
+   ],
+   "title": "gestion de configuration",
+   "sub": "Ansible, Puppet, Salt",
+   "detail": "La **gestion de configuration** règle l'intérieur des machines : paquets, fichiers, services, comptes."
+  },
+  {
+   "id": "c-srv",
+   "kind": "layer",
+   "at": [
+    4,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    9,
+    9.5,
+    1
+   ],
+   "title": "serveur",
+   "sub": "une machine neuve"
+  },
+  {
+   "id": "c-srv-pkg",
+   "kind": "node",
+   "at": [
+    0,
+    -2
+   ],
+   "tone": "n",
+   "size": [
+    7.5,
+    2.2,
+    1
+   ],
+   "in": "c-srv",
+   "title": "paquet nginx",
+   "sub": "—"
+  },
+  {
+   "id": "c-srv-conf",
+   "kind": "node",
+   "at": [
+    0,
+    0.6
+   ],
+   "tone": "n",
+   "size": [
+    7.5,
+    2.2,
+    1
+   ],
+   "in": "c-srv",
+   "title": "site.conf",
+   "sub": "—"
+  },
+  {
+   "id": "c-srv-svc",
+   "kind": "node",
+   "at": [
+    0,
+    3.2
+   ],
+   "tone": "n",
+   "size": [
+    7.5,
+    2.2,
+    1
+   ],
+   "in": "c-srv",
+   "title": "service nginx",
+   "sub": "—"
+  },
+  {
+   "id": "d-pull",
+   "kind": "layer",
+   "at": [
+    -8,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    15,
+    12,
+    1
+   ],
+   "title": "pull",
+   "sub": "Puppet, Chef : un agent par machine"
+  },
+  {
+   "id": "d-master",
+   "kind": "node",
+   "at": [
+    0,
+    -2.5
+   ],
+   "tone": "b",
+   "size": [
+    11,
+    2.8,
+    1
+   ],
+   "in": "d-pull",
+   "title": "serveur de configuration",
+   "sub": "garde l'état voulu"
+  },
+  {
+   "id": "d-m1",
+   "kind": "node",
+   "at": [
+    -3.6,
+    3
+   ],
+   "tone": "g",
+   "size": [
+    6.6,
+    2.8,
+    1
+   ],
+   "in": "d-pull",
+   "title": "machine",
+   "sub": "agent installé",
+   "detail": "Un **agent** est un programme installé et lancé en permanence sur la machine. Puppet et Chef fonctionnent ainsi."
+  },
+  {
+   "id": "d-m2",
+   "kind": "node",
+   "at": [
+    3.6,
+    3
+   ],
+   "tone": "g",
+   "size": [
+    6.6,
+    2.8,
+    1
+   ],
+   "in": "d-pull",
+   "title": "machine",
+   "sub": "agent installé"
+  },
+  {
+   "id": "d-push",
+   "kind": "layer",
+   "at": [
+    8,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    15,
+    12,
+    1
+   ],
+   "title": "push",
+   "sub": "sans agent"
+  },
+  {
+   "id": "d-ctrl",
+   "kind": "node",
+   "at": [
+    0,
+    -2.5
+   ],
+   "tone": "b",
+   "size": [
+    11,
+    2.8,
+    1
+   ],
+   "in": "d-push",
+   "title": "poste de contrôle",
+   "sub": "Ansible, le playbook",
+   "detail": "Le **poste de contrôle** est la machine d'où l'on lance l'outil : un poste, ou un job de CI."
+  },
+  {
+   "id": "d-p1",
+   "kind": "node",
+   "at": [
+    -3.6,
+    3
+   ],
+   "tone": "g",
+   "size": [
+    6.6,
+    2.8,
+    1
+   ],
+   "in": "d-push",
+   "title": "machine",
+   "sub": "SSH, Python"
+  },
+  {
+   "id": "d-p2",
+   "kind": "node",
+   "at": [
+    3.6,
+    3
+   ],
+   "tone": "g",
+   "size": [
+    6.6,
+    2.8,
+    1
+   ],
+   "in": "d-push",
+   "title": "machine",
+   "sub": "SSH, Python"
+  },
+  {
+   "id": "e-srv",
+   "kind": "layer",
+   "at": [
+    9,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    9,
+    9.5,
+    1
+   ],
+   "title": "serveur",
+   "sub": "la cible"
+  },
+  {
+   "id": "e-srv-pkg",
+   "kind": "node",
+   "at": [
+    0,
+    -2
+   ],
+   "tone": "r",
+   "size": [
+    7.5,
+    2.2,
+    1
+   ],
+   "in": "e-srv",
+   "title": "paquet nginx",
+   "sub": "absent"
+  },
+  {
+   "id": "e-srv-conf",
+   "kind": "node",
+   "at": [
+    0,
+    0.6
+   ],
+   "tone": "r",
+   "size": [
+    7.5,
+    2.2,
+    1
+   ],
+   "in": "e-srv",
+   "title": "site.conf",
+   "sub": "absent"
+  },
+  {
+   "id": "e-srv-svc",
+   "kind": "node",
+   "at": [
+    0,
+    3.2
+   ],
+   "tone": "r",
+   "size": [
+    7.5,
+    2.2,
+    1
+   ],
+   "in": "e-srv",
+   "title": "service nginx",
+   "sub": "arrêté"
+  }
+ ],
+ "steps": [
+  {
+   "id": "desired",
+   "label": "État voulu",
+   "title": "Décrire l'état voulu d'une machine",
+   "body": [
+    "Un fichier décrit la machine ; un outil la rend conforme."
+   ],
+   "show": [
+    "a-want",
+    "a-srv",
+    "a-srv-pkg",
+    "a-srv-conf",
+    "a-srv-svc"
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "a-want",
+       "tone": "y"
+      }
+     ],
+     "say": "Le fichier décrit l'**état voulu** : nginx installé, son fichier à jour, le service démarré."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "scene",
+     "show": [
+      "a-tool"
+     ],
+     "link": [
+      {
+       "from": "a-want",
+       "to": "a-tool"
+      },
+      {
+       "from": "a-tool",
+       "to": "a-srv"
+      }
+     ],
+     "set": [
+      {
+       "id": "a-want",
+       "tone": "v"
+      }
+     ],
+     "say": "L'outil lit ce fichier, puis se connecte à la machine."
+    },
+    {
+     "do": "send",
+     "path": [
+      "a-tool",
+      "a-srv"
+     ],
+     "label": "comparer",
+     "reply": "3 écarts",
+     "explain": [
+      "L'outil regarde ce qui existe sur la machine, élément par élément…",
+      "…et trouve trois **écarts**."
+     ]
+    },
+    {
+     "do": "send",
+     "path": [
+      "a-tool",
+      "a-srv"
+     ],
+     "label": "corriger",
+     "explain": [
+      "Il corrige chacun, et seulement ce qui diffère."
+     ]
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "a-srv-pkg",
+       "tone": "g",
+       "sub": "installé"
+      },
+      {
+       "id": "a-srv-conf",
+       "tone": "g",
+       "sub": "à jour"
+      },
+      {
+       "id": "a-srv-svc",
+       "tone": "g",
+       "sub": "démarré"
+      }
+     ],
+     "say": "La machine est **conforme** à l'état voulu."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "drift",
+   "label": "Dérive",
+   "title": "Laisser dériver, puis rattraper",
+   "body": [
+    "Trois serveurs identiques au départ."
+   ],
+   "show": [
+    "b-want",
+    "b-s1",
+    "b-s1-pkg",
+    "b-s1-conf",
+    "b-s2",
+    "b-s2-pkg",
+    "b-s2-conf",
+    "b-s3",
+    "b-s3-pkg",
+    "b-s3-conf"
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "b-want",
+       "tone": "y"
+      }
+     ],
+     "say": "Trois serveurs **identiques**, conformes à l'état voulu."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "scene",
+     "show": [
+      "b-hand"
+     ],
+     "link": [
+      {
+       "from": "b-hand",
+       "to": "b-s2-conf"
+      }
+     ],
+     "set": [
+      {
+       "id": "b-want",
+       "tone": "v"
+      }
+     ],
+     "say": "Un jour, quelqu'un se connecte **à la main** au deuxième, pour dépanner."
+    },
+    {
+     "do": "send",
+     "path": [
+      "b-hand",
+      "b-s2-conf"
+     ],
+     "label": "retoucher site.conf"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "b-s2-conf",
+       "tone": "r",
+       "sub": "modifié à la main"
+      }
+     ],
+     "say": "Son fichier ne correspond plus à l'état voulu."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "unlink": [
+      {
+       "from": "b-hand",
+       "to": "b-s2-conf"
+      }
+     ],
+     "link": [
+      {
+       "from": "b-hand",
+       "to": "b-s3-pkg"
+      }
+     ],
+     "set": [
+      {
+       "id": "b-hand",
+       "sub": "une mise à jour à la main"
+      }
+     ],
+     "say": "Plus tard, quelqu'un met à jour nginx **à la main** sur le troisième."
+    },
+    {
+     "do": "send",
+     "path": [
+      "b-hand",
+      "b-s3-pkg"
+     ],
+     "label": "installer nginx 1.24"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "b-s3-pkg",
+       "tone": "r",
+       "sub": "1.24"
+      }
+     ],
+     "say": "Il n'a plus la version voulue."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "scene",
+     "unlink": [
+      {
+       "from": "b-hand",
+       "to": "b-s3-pkg"
+      }
+     ],
+     "hide": [
+      "b-hand"
+     ]
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "b-s2",
+       "tone": "y"
+      },
+      {
+       "id": "b-s3",
+       "tone": "y"
+      }
+     ],
+     "say": "Les serveurs ne sont plus identiques : c'est la **dérive de configuration**."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "b-tool"
+     ],
+     "link": [
+      {
+       "from": "b-want",
+       "to": "b-tool"
+      }
+     ],
+     "say": "L'outil de configuration relit l'état voulu."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "scene",
+     "link": [
+      {
+       "from": "b-tool",
+       "to": "b-s1"
+      },
+      {
+       "from": "b-tool",
+       "to": "b-s2"
+      },
+      {
+       "from": "b-tool",
+       "to": "b-s3"
+      }
+     ],
+     "say": "Il se connecte aux trois serveurs."
+    },
+    {
+     "do": "send",
+     "path": [
+      "b-tool",
+      "b-s2"
+     ],
+     "label": "appliquer",
+     "explain": [
+      "Il compare chaque serveur à l'état voulu, et ne corrige que ce qui diffère."
+     ]
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "b-s2",
+       "tone": "n"
+      },
+      {
+       "id": "b-s2-conf",
+       "tone": "g",
+       "sub": "à jour"
+      }
+     ],
+     "say": "Le fichier retouché est remis : un **écart** de moins."
+    },
+    {
+     "do": "send",
+     "path": [
+      "b-tool",
+      "b-s3"
+     ],
+     "label": "appliquer"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "b-s3",
+       "tone": "n"
+      },
+      {
+       "id": "b-s3-pkg",
+       "tone": "g",
+       "sub": "1.26"
+      }
+     ],
+     "say": "nginx repasse en 1.26 : les serveurs sont de nouveau **identiques**."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "provision",
+   "label": "Deux métiers",
+   "title": "Créer la machine, puis la remplir",
+   "body": [
+    "Deux métiers qui se suivent."
+   ],
+   "show": [
+    "c-prov"
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "c-srv"
+     ],
+     "link": [
+      {
+       "from": "c-prov",
+       "to": "c-srv",
+       "label": "créer"
+      }
+     ],
+     "say": "Le **provisionnement** crée la machine : vide, avec son système."
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "show": [
+      "c-conf",
+      "c-srv-pkg",
+      "c-srv-conf",
+      "c-srv-svc"
+     ],
+     "link": [
+      {
+       "from": "c-conf",
+       "to": "c-srv",
+       "label": "configurer"
+      }
+     ],
+     "say": "La **gestion de configuration** la remplit : paquet, fichier, service."
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "send",
+     "path": [
+      "c-conf",
+      "c-srv"
+     ],
+     "label": "appliquer",
+     "explain": [
+      "Elle met chaque élément dans l'état voulu."
+     ]
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c-srv-pkg",
+       "tone": "g",
+       "sub": "installé"
+      },
+      {
+       "id": "c-srv-conf",
+       "tone": "g",
+       "sub": "à jour"
+      },
+      {
+       "id": "c-srv-svc",
+       "tone": "g",
+       "sub": "démarré"
+      }
+     ],
+     "say": "La machine est prête à servir."
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c-srv",
+       "tone": "y"
+      }
+     ],
+     "say": "Une machine remplacée ? On recrée, puis on **reconfigure** avec le même fichier."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "pushpull",
+   "label": "Pull, push",
+   "title": "Tirer la configuration, ou la pousser",
+   "body": [
+    "Deux façons d'amener l'état voulu jusqu'aux machines."
+   ],
+   "show": [
+    "d-pull",
+    "d-master",
+    "d-m1",
+    "d-m2",
+    "d-push",
+    "d-ctrl",
+    "d-p1",
+    "d-p2"
+   ],
+   "links": [
+    {
+     "from": "d-m1",
+     "to": "d-master"
+    },
+    {
+     "from": "d-m2",
+     "to": "d-master"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "d-m1",
+      "d-master"
+     ],
+     "label": "ma config ?",
+     "reply": "état voulu",
+     "explain": [
+      "À gauche, l'**agent** de chaque machine demande sa configuration au serveur, à intervalle régulier…",
+      "…et l'applique : la machine **tire** sa configuration (*pull*)."
+     ]
+    },
+    {
+     "do": "scene",
+     "link": [
+      {
+       "from": "d-ctrl",
+       "to": "d-p1"
+      },
+      {
+       "from": "d-ctrl",
+       "to": "d-p2",
+       "label": "SSH"
+      }
+     ],
+     "set": [
+      {
+       "id": "d-ctrl",
+       "tone": "y"
+      }
+     ],
+     "say": "À droite, pas d'agent : le **poste de contrôle** se connecte aux machines quand on le lance."
+    },
+    {
+     "do": "send",
+     "path": [
+      "d-ctrl",
+      "d-p1"
+     ],
+     "label": "tâches",
+     "reply": "résultat",
+     "explain": [
+      "Il **pousse** les tâches à faire (*push*), machine par machine…",
+      "…et relit le résultat."
+     ]
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "d-ctrl",
+       "tone": "b"
+      },
+      {
+       "id": "d-push",
+       "tone": "y"
+      }
+     ],
+     "say": "Sans agent, rien à installer ni à maintenir sur les cibles : SSH et Python suffisent."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "idempotent",
+   "label": "Idempotence",
+   "title": "Relancer sans rien casser",
+   "body": [
+    "Le même fichier, lancé deux fois."
+   ],
+   "show": [
+    "e-srv",
+    "e-srv-pkg",
+    "e-srv-conf",
+    "e-srv-svc"
+   ],
+   "widgets": [
+    {
+     "kind": "terminal",
+     "title": "terminal",
+     "prompt": "ops@poste",
+     "cwd": "~/infra"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "type",
+     "text": "ansible-playbook site.yml"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "output",
+     "text": "serveur : ok=3  changed=3  failed=0"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "e-srv-pkg",
+       "tone": "g",
+       "sub": "installé"
+      },
+      {
+       "id": "e-srv-conf",
+       "tone": "g",
+       "sub": "à jour"
+      },
+      {
+       "id": "e-srv-svc",
+       "tone": "g",
+       "sub": "démarré"
+      }
+     ],
+     "say": "Premier passage : trois éléments à corriger, trois **changements**."
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "type",
+     "text": "ansible-playbook site.yml"
+    },
+    {
+     "do": "output",
+     "text": "serveur : ok=3  changed=0  failed=0"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "e-srv",
+       "tone": "y"
+      }
+     ],
+     "say": "Deuxième passage : tout est déjà conforme, **aucun changement**."
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "e-srv",
+       "tone": "n"
+      }
+     ],
+     "say": "Relancer est **sûr** : c'est l'**idempotence**."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  }
+ ]
+}

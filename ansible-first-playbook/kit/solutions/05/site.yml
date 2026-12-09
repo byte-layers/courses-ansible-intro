@@ -1,0 +1,23 @@
+- name: Amorcer Python
+  ansible.builtin.import_playbook: bootstrap.yml
+
+- name: Installer le serveur web
+  hosts: web
+  tasks:
+    - name: Installer Apache
+      ansible.builtin.apt:
+        name: apache2
+        state: present
+        update_cache: true
+
+    - name: Déposer la page d'accueil
+      ansible.builtin.copy:
+        content: "<meta charset=\"utf-8\">\n<h1>Mon premier serveur Ansible</h1>\n"
+        dest: /var/www/html/index.html
+        mode: "0644"
+
+    - name: Démarrer Apache
+      ansible.builtin.service:
+        name: apache2
+        state: started
+        enabled: true
