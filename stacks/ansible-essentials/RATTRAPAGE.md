@@ -1,15 +1,14 @@
-# Rattrapage : reprendre un lab du stack « Les essentiels d'Ansible »
+# Rattrapage : reprendre un lab de la stack « Introduction à Ansible »
 
-Les labs 2 à 5 repartent du projet que le lab précédent a laissé dans `~/byte-layers/ansible/web`, et les labs 2 à 4
-du conteneur `layers-web1`. Si vous arrivez sans avoir fait le lab précédent, recréez cet état ici, puis revenez au
-lab. Chaque rattrapage copie la solution du lab précédent depuis ce dépôt : il se suffit à lui-même.
+Les labs 2 à 4 repartent du projet que le lab précédent a laissé dans `~/byte-layers/ansible/web`, et du conteneur
+`layers-web1`. Si vous arrivez sans avoir fait le lab précédent, recréez cet état ici, puis revenez au lab. Chaque rattrapage copie la solution du lab précédent depuis ce dépôt : il se suffit à lui-même.
 
-Les labs, dans l'ordre : 1 [Écrire son premier playbook Ansible](https://byte-layers.com/fr/labs/ansible-first-playbook), 2 [Paramétrer un playbook avec variables et templates](https://byte-layers.com/fr/labs/ansible-variables-templates), 3 [Protéger un secret avec Ansible Vault](https://byte-layers.com/fr/labs/ansible-vault), 4 [Structurer un projet Ansible en rôles](https://byte-layers.com/fr/labs/ansible-roles), 5 [Créer et configurer une machine EC2 avec Ansible](https://byte-layers.com/fr/labs/ansible-aws-ec2).
+Les labs, dans l'ordre : 1 [Écrire son premier playbook Ansible](https://byte-layers.com/fr/labs/ansible-first-playbook), 2 [Paramétrer un playbook avec variables et templates](https://byte-layers.com/fr/labs/ansible-variables-templates), 3 [Protéger un secret avec Ansible Vault](https://byte-layers.com/fr/labs/ansible-vault), 4 [Structurer un projet Ansible en rôles](https://byte-layers.com/fr/labs/ansible-roles).
 
 Il vous faut Ansible (`ansible-core` 2.16 ou plus récent), Docker qui tourne, Git et `curl`. Chaque section écrase
 `~/byte-layers/ansible/web` : mettez de côté ce que vous voulez garder.
 
-## Le conteneur, pour les labs 2 à 4
+## Le conteneur
 
 Recréez le conteneur cible, tel que le lab 1 le crée :
 
@@ -82,20 +81,3 @@ cd ~/byte-layers/ansible/web && ansible-galaxy collection install -r requirement
 `curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:28081` répond `401` : la page demande le compte `admin`,
 mot de passe `S3cr3t-Pwd`. Revenez au lab, étape 01.
 
-## Lab 5
-
-Pour [Créer et configurer une machine EC2 avec Ansible](https://byte-layers.com/fr/labs/ansible-aws-ec2), sans le lab 4.
-Le lab 5 n'a pas besoin du conteneur : il reprend seulement les rôles et les variables. Copiez la solution du lab 4 :
-
-```bash
-T=$(mktemp -d) && git clone -q --depth 1 https://github.com/byte-layers/courses-ansible-intro "$T" && rm -rf ~/byte-layers/ansible/web && mkdir -p ~/byte-layers/ansible/web && cp -R "$T/ansible-roles/kit/solutions/06/." ~/byte-layers/ansible/web/ && rm -rf "$T"
-```
-
-Écrivez la passphrase du lab 3 :
-
-```bash
-cd ~/byte-layers/ansible/web && printf '%s\n' 'une-passphrase-de-lab' > .vault-pass && chmod 600 .vault-pass
-```
-
-Le dossier contient les rôles `bootstrap_python` et `apache`, `group_vars/web.yml` et `requirements.yml`. Revenez au
-lab, étape 01.

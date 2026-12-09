@@ -2,6 +2,13 @@
 
 Un tag = une version publiée sur byte-layers.com.
 
+## 2026-12-09 — stack « Introduction à Ansible », v1
+
+`stacks/ansible-essentials` publiée sous le titre « Introduction à Ansible » (demande de Boris) : les quatre bits et
+les labs 1 à 4 déjà en ligne. `ansible-aws-ec2` en est retiré tant qu'il n'est pas rejoué sur AWS ; la couche 5
+devient « Et Terraform ? » avec le seul bit `terraform-vs-ansible`, et le rattrapage perd sa section « Lab 5 » (à
+remettre avec le lab, en v2). Forme seule : aucun geste ni contenu changé, pas de rejeu.
+
 ## 2026-12-09 — huit contenus du stack ansible-essentials, v1
 
 Tags `configuration-management/v1`, `ansible-execution-model/v1`, `secrets-management/v1`, `terraform-vs-ansible/v1`,
