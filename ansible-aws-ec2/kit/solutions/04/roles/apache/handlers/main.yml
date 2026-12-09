@@ -1,0 +1,4 @@
+- name: Recharger Apache
+  ansible.builtin.service:
+    name: "{{ apache_service }}"
+    state: reloaded

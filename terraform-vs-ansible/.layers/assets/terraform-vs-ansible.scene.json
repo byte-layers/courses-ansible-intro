@@ -1,0 +1,1341 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "terraform-vs-ansible",
+ "title": "Terraform et Ansible face à la même machine",
+ "lang": "fr",
+ "kit": "plan",
+ "legend": [
+  {
+   "tone": "v",
+   "label": "Terraform"
+  },
+  {
+   "tone": "b",
+   "label": "Ansible"
+  },
+  {
+   "tone": "y",
+   "label": "state"
+  },
+  {
+   "tone": "g",
+   "label": "conforme"
+  },
+  {
+   "tone": "r",
+   "label": "écart, supprimé"
+  }
+ ],
+ "entities": [
+  {
+   "id": "a-tf",
+   "kind": "layer",
+   "at": [
+    -8,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    14,
+    14,
+    1
+   ],
+   "title": "avec Terraform"
+  },
+  {
+   "id": "a-tft",
+   "kind": "node",
+   "at": [
+    0,
+    -3.6
+   ],
+   "tone": "v",
+   "size": [
+    11,
+    2.6,
+    1
+   ],
+   "in": "a-tf",
+   "title": "Terraform",
+   "sub": "déclaratif, avec state"
+  },
+  {
+   "id": "a-an",
+   "kind": "layer",
+   "at": [
+    8,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    14,
+    14,
+    1
+   ],
+   "title": "avec Ansible"
+  },
+  {
+   "id": "a-ant",
+   "kind": "node",
+   "at": [
+    0,
+    -3.6
+   ],
+   "tone": "b",
+   "size": [
+    11,
+    2.6,
+    1
+   ],
+   "in": "a-an",
+   "title": "Ansible",
+   "sub": "tâches dans l'ordre, sans state"
+  },
+  {
+   "id": "a-state",
+   "kind": "node",
+   "at": [
+    0,
+    0
+   ],
+   "tone": "y",
+   "size": [
+    11,
+    2.6,
+    1
+   ],
+   "in": "a-tf",
+   "title": "state",
+   "sub": "id de la machine : i-0a1…"
+  },
+  {
+   "id": "a-tag",
+   "kind": "node",
+   "at": [
+    0,
+    0
+   ],
+   "tone": "b",
+   "size": [
+    11,
+    2.6,
+    1
+   ],
+   "in": "a-an",
+   "title": "recherche par étiquette",
+   "sub": "role=web, exact_count: 1"
+  },
+  {
+   "id": "a-tfvm",
+   "kind": "node",
+   "at": [
+    0,
+    3.6
+   ],
+   "tone": "n",
+   "size": [
+    11,
+    2.6,
+    1
+   ],
+   "in": "a-tf",
+   "title": "machine"
+  },
+  {
+   "id": "a-anvm",
+   "kind": "node",
+   "at": [
+    0,
+    3.6
+   ],
+   "tone": "n",
+   "size": [
+    11,
+    2.6,
+    1
+   ],
+   "in": "a-an",
+   "title": "machine"
+  },
+  {
+   "id": "b-tf",
+   "kind": "layer",
+   "at": [
+    -8,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    14,
+    14,
+    1
+   ],
+   "title": "avec Terraform"
+  },
+  {
+   "id": "b-tft",
+   "kind": "node",
+   "at": [
+    0,
+    -3.6
+   ],
+   "tone": "v",
+   "size": [
+    11,
+    2.6,
+    1
+   ],
+   "in": "b-tf",
+   "title": "Terraform"
+  },
+  {
+   "id": "b-an",
+   "kind": "layer",
+   "at": [
+    8,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    14,
+    14,
+    1
+   ],
+   "title": "avec Ansible"
+  },
+  {
+   "id": "b-ant",
+   "kind": "node",
+   "at": [
+    0,
+    -3.6
+   ],
+   "tone": "b",
+   "size": [
+    11,
+    2.6,
+    1
+   ],
+   "in": "b-an",
+   "title": "Ansible"
+  },
+  {
+   "id": "b-plan",
+   "kind": "node",
+   "at": [
+    0,
+    0
+   ],
+   "tone": "v",
+   "size": [
+    11,
+    2.6,
+    1
+   ],
+   "in": "b-tf",
+   "title": "terraform plan",
+   "sub": "1 à modifier : le type"
+  },
+  {
+   "id": "b-check",
+   "kind": "node",
+   "at": [
+    0,
+    0
+   ],
+   "tone": "b",
+   "size": [
+    11,
+    2.6,
+    1
+   ],
+   "in": "b-an",
+   "title": "mode check",
+   "sub": "--check --diff : simule"
+  },
+  {
+   "id": "b-tfvm",
+   "kind": "node",
+   "at": [
+    0,
+    3.6
+   ],
+   "tone": "n",
+   "size": [
+    11,
+    2.6,
+    1
+   ],
+   "in": "b-tf",
+   "title": "machine",
+   "sub": "type : petit"
+  },
+  {
+   "id": "b-anvm",
+   "kind": "node",
+   "at": [
+    0,
+    3.6
+   ],
+   "tone": "n",
+   "size": [
+    11,
+    2.6,
+    1
+   ],
+   "in": "b-an",
+   "title": "machine",
+   "sub": "type : petit"
+  },
+  {
+   "id": "c-tf",
+   "kind": "layer",
+   "at": [
+    -8,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    14,
+    14,
+    1
+   ],
+   "title": "avec Terraform"
+  },
+  {
+   "id": "c-tft",
+   "kind": "node",
+   "at": [
+    0,
+    -3.6
+   ],
+   "tone": "v",
+   "size": [
+    11,
+    2.6,
+    1
+   ],
+   "in": "c-tf",
+   "title": "Terraform"
+  },
+  {
+   "id": "c-an",
+   "kind": "layer",
+   "at": [
+    8,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    14,
+    14,
+    1
+   ],
+   "title": "avec Ansible"
+  },
+  {
+   "id": "c-ant",
+   "kind": "node",
+   "at": [
+    0,
+    -3.6
+   ],
+   "tone": "b",
+   "size": [
+    11,
+    2.6,
+    1
+   ],
+   "in": "c-an",
+   "title": "Ansible"
+  },
+  {
+   "id": "c-hand",
+   "kind": "node",
+   "at": [
+    0,
+    10.5
+   ],
+   "tone": "n",
+   "size": [
+    9,
+    2.4,
+    1
+   ],
+   "title": "geste dans la console",
+   "sub": "quelqu'un ouvre un port"
+  },
+  {
+   "id": "c-orphan",
+   "kind": "node",
+   "at": [
+    0,
+    10.5
+   ],
+   "tone": "n",
+   "size": [
+    9,
+    2.4,
+    1
+   ],
+   "title": "ressource créée à la main",
+   "sub": "dans aucun code"
+  },
+  {
+   "id": "c-plan",
+   "kind": "node",
+   "at": [
+    0,
+    0
+   ],
+   "tone": "v",
+   "size": [
+    11,
+    2.6,
+    1
+   ],
+   "in": "c-tf",
+   "title": "terraform plan",
+   "sub": "montre l'écart"
+  },
+  {
+   "id": "c-run",
+   "kind": "node",
+   "at": [
+    0,
+    0
+   ],
+   "tone": "b",
+   "size": [
+    11,
+    2.6,
+    1
+   ],
+   "in": "c-an",
+   "title": "relance du playbook",
+   "sub": "corrige l'écart"
+  },
+  {
+   "id": "c-tfvm",
+   "kind": "node",
+   "at": [
+    0,
+    3.6
+   ],
+   "tone": "g",
+   "size": [
+    11,
+    2.6,
+    1
+   ],
+   "in": "c-tf",
+   "title": "machine",
+   "sub": "port 22 seul"
+  },
+  {
+   "id": "c-anvm",
+   "kind": "node",
+   "at": [
+    0,
+    3.6
+   ],
+   "tone": "g",
+   "size": [
+    11,
+    2.6,
+    1
+   ],
+   "in": "c-an",
+   "title": "machine",
+   "sub": "port 22 seul"
+  },
+  {
+   "id": "d-tf",
+   "kind": "layer",
+   "at": [
+    -8,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    14,
+    14,
+    1
+   ],
+   "title": "avec Terraform"
+  },
+  {
+   "id": "d-tft",
+   "kind": "node",
+   "at": [
+    0,
+    -3.6
+   ],
+   "tone": "v",
+   "size": [
+    11,
+    2.6,
+    1
+   ],
+   "in": "d-tf",
+   "title": "Terraform"
+  },
+  {
+   "id": "d-an",
+   "kind": "layer",
+   "at": [
+    8,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    14,
+    14,
+    1
+   ],
+   "title": "avec Ansible"
+  },
+  {
+   "id": "d-ant",
+   "kind": "node",
+   "at": [
+    0,
+    -3.6
+   ],
+   "tone": "b",
+   "size": [
+    11,
+    2.6,
+    1
+   ],
+   "in": "d-an",
+   "title": "Ansible"
+  },
+  {
+   "id": "d-destroy",
+   "kind": "node",
+   "at": [
+    0,
+    0
+   ],
+   "tone": "v",
+   "size": [
+    11,
+    2.6,
+    1
+   ],
+   "in": "d-tf",
+   "title": "terraform destroy",
+   "sub": "lit le state"
+  },
+  {
+   "id": "d-inverse",
+   "kind": "node",
+   "at": [
+    0,
+    0
+   ],
+   "tone": "b",
+   "size": [
+    11,
+    2.6,
+    1
+   ],
+   "in": "d-an",
+   "title": "play inverse",
+   "sub": "state: absent, écrit à la main"
+  },
+  {
+   "id": "d-tfvm",
+   "kind": "node",
+   "at": [
+    0,
+    3.6
+   ],
+   "tone": "g",
+   "size": [
+    11,
+    2.6,
+    1
+   ],
+   "in": "d-tf",
+   "title": "machine"
+  },
+  {
+   "id": "d-anvm",
+   "kind": "node",
+   "at": [
+    0,
+    3.6
+   ],
+   "tone": "g",
+   "size": [
+    11,
+    2.6,
+    1
+   ],
+   "in": "d-an",
+   "title": "machine"
+  },
+  {
+   "id": "e-tf",
+   "kind": "node",
+   "at": [
+    -10,
+    -6
+   ],
+   "tone": "v",
+   "size": [
+    10,
+    2.6,
+    1
+   ],
+   "title": "Terraform",
+   "sub": "crée la machine"
+  },
+  {
+   "id": "e-out",
+   "kind": "node",
+   "at": [
+    -14,
+    0
+   ],
+   "tone": "v",
+   "size": [
+    10,
+    2.6,
+    1
+   ],
+   "title": "inventaire généré",
+   "sub": "écrit depuis le state"
+  },
+  {
+   "id": "e-cloud",
+   "kind": "layer",
+   "at": [
+    0,
+    8
+   ],
+   "tone": "n",
+   "size": [
+    14,
+    4.5,
+    1
+   ],
+   "title": "cloud"
+  },
+  {
+   "id": "e-vm",
+   "kind": "node",
+   "at": [
+    0,
+    0.6
+   ],
+   "tone": "n",
+   "size": [
+    10,
+    2.4,
+    1
+   ],
+   "in": "e-cloud",
+   "title": "machine",
+   "sub": "role=web, 15.236.…"
+  },
+  {
+   "id": "e-plug",
+   "kind": "node",
+   "at": [
+    10,
+    0
+   ],
+   "tone": "b",
+   "size": [
+    10,
+    2.6,
+    1
+   ],
+   "title": "inventaire dynamique",
+   "sub": "plugin aws_ec2"
+  },
+  {
+   "id": "e-an",
+   "kind": "node",
+   "at": [
+    10,
+    -6
+   ],
+   "tone": "b",
+   "size": [
+    10,
+    2.6,
+    1
+   ],
+   "title": "Ansible",
+   "sub": "configure la machine"
+  }
+ ],
+ "steps": [
+  {
+   "id": "create",
+   "label": "Créer",
+   "title": "Créer la même machine",
+   "body": [
+    "Une machine role=web, créée par chacun des deux outils."
+   ],
+   "show": [
+    "a-tf",
+    "a-tft",
+    "a-an",
+    "a-ant"
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "a-tfvm"
+     ],
+     "link": [
+      {
+       "from": "a-tft",
+       "to": "a-tfvm"
+      }
+     ],
+     "say": "Terraform crée la machine."
+    },
+    {
+     "do": "send",
+     "path": [
+      "a-tft",
+      "a-tfvm"
+     ],
+     "label": "créer",
+     "reply": "i-0a1…",
+     "explain": [
+      "Il demande la machine au cloud…",
+      "…qui lui rend son identifiant."
+     ]
+    },
+    {
+     "do": "scene",
+     "show": [
+      "a-state"
+     ],
+     "link": [
+      {
+       "from": "a-tfvm",
+       "to": "a-state"
+      }
+     ],
+     "say": "Il **note cet identifiant** dans son **state**."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "a-tag"
+     ],
+     "link": [
+      {
+       "from": "a-ant",
+       "to": "a-tag"
+      }
+     ],
+     "say": "Ansible n'a pas de state : il **cherche** d'abord les machines qui portent l'étiquette."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "show": [
+      "a-anvm"
+     ],
+     "link": [
+      {
+       "from": "a-tag",
+       "to": "a-anvm"
+      }
+     ],
+     "say": "Aucune trouvée : il en crée une, pour qu'il y en ait **exactement une**."
+    },
+    {
+     "do": "send",
+     "path": [
+      "a-tag",
+      "a-anvm"
+     ],
+     "label": "créer"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "a-tfvm",
+       "sub": "relance"
+      },
+      {
+       "id": "a-anvm",
+       "sub": "relance"
+      }
+     ],
+     "say": "On relance les deux outils."
+    },
+    {
+     "do": "send",
+     "path": [
+      "a-tft",
+      "a-tfvm"
+     ],
+     "label": "relancer",
+     "reply": "déjà là",
+     "explain": [
+      "Terraform lit son state : la machine existe…",
+      "…rien à créer."
+     ]
+    },
+    {
+     "do": "send",
+     "path": [
+      "a-ant",
+      "a-tag",
+      "a-anvm"
+     ],
+     "label": "role=web ?",
+     "reply": "1 trouvée",
+     "explain": [
+      "Ansible cherche l'étiquette…",
+      "…dans le cloud…",
+      "…en trouve une : `exact_count: 1` est satisfait."
+     ]
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "a-tfvm",
+       "tone": "g",
+       "sub": "déjà là"
+      },
+      {
+       "id": "a-anvm",
+       "tone": "g",
+       "sub": "déjà là"
+      }
+     ],
+     "say": "**Aucune nouvelle machine**, par deux chemins différents."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "change",
+   "label": "Changer",
+   "title": "Voir le changement avant de l'appliquer",
+   "body": [
+    "On demande une machine plus grande."
+   ],
+   "show": [
+    "b-tf",
+    "b-tft",
+    "b-an",
+    "b-ant",
+    "b-tfvm",
+    "b-anvm"
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "b-plan"
+     ],
+     "link": [
+      {
+       "from": "b-tft",
+       "to": "b-plan"
+      },
+      {
+       "from": "b-plan",
+       "to": "b-tfvm"
+      }
+     ],
+     "say": "Terraform compare code, state et cloud : le **plan** annonce chaque changement."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "b-check"
+     ],
+     "link": [
+      {
+       "from": "b-ant",
+       "to": "b-check"
+      },
+      {
+       "from": "b-check",
+       "to": "b-anvm"
+      }
+     ],
+     "say": "Ansible simule avec `--check --diff`, **tâche par tâche**, quand le module sait le faire."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "b-plan",
+      "b-tfvm"
+     ],
+     "label": "apply",
+     "explain": [
+      "On applique le plan."
+     ]
+    },
+    {
+     "do": "send",
+     "path": [
+      "b-check",
+      "b-anvm"
+     ],
+     "label": "relancer",
+     "explain": [
+      "On relance le playbook, sans `--check`."
+     ]
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "b-tfvm",
+       "tone": "g",
+       "sub": "type : moyen"
+      },
+      {
+       "id": "b-anvm",
+       "tone": "g",
+       "sub": "type : moyen"
+      }
+     ],
+     "say": "Les deux machines changent de taille."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "drift",
+   "label": "Dérive",
+   "title": "Quand quelqu'un touche à la main",
+   "body": [
+    "Un port ouvert dans la console du cloud, hors de tout outil."
+   ],
+   "show": [
+    "c-tf",
+    "c-tft",
+    "c-an",
+    "c-ant",
+    "c-tfvm",
+    "c-anvm"
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "c-hand"
+     ],
+     "link": [
+      {
+       "from": "c-hand",
+       "to": "c-tfvm"
+      },
+      {
+       "from": "c-hand",
+       "to": "c-anvm"
+      }
+     ],
+     "set": [
+      {
+       "id": "c-tfvm",
+       "tone": "r",
+       "sub": "port 22 + 8080"
+      },
+      {
+       "id": "c-anvm",
+       "tone": "r",
+       "sub": "port 22 + 8080"
+      }
+     ],
+     "say": "Un geste à la main ouvre un port sur les deux machines : c'est une **dérive**."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "c-plan"
+     ],
+     "link": [
+      {
+       "from": "c-tft",
+       "to": "c-plan"
+      },
+      {
+       "from": "c-plan",
+       "to": "c-tfvm"
+      }
+     ],
+     "say": "Le **plan** de Terraform la montre **avant** d'agir : on décide de la garder ou de l'annuler."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "send",
+     "path": [
+      "c-plan",
+      "c-tfvm"
+     ],
+     "label": "apply",
+     "explain": [
+      "On l'annule : `terraform apply` remet la règle décrite dans le code."
+     ]
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c-tfvm",
+       "tone": "g",
+       "sub": "port 22 seul"
+      }
+     ],
+     "say": "La machine de Terraform n'a plus que le port 22."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "c-run"
+     ],
+     "link": [
+      {
+       "from": "c-ant",
+       "to": "c-run"
+      },
+      {
+       "from": "c-run",
+       "to": "c-anvm"
+      }
+     ],
+     "say": "Côté Ansible, on relance simplement le playbook."
+    },
+    {
+     "do": "send",
+     "path": [
+      "c-run",
+      "c-anvm"
+     ],
+     "label": "tâches",
+     "explain": [
+      "Il remet l'état voulu ; le récap dit seulement **changed**, sans dire ce qui avait dérivé."
+     ]
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c-anvm",
+       "tone": "g",
+       "sub": "port 22 seul"
+      }
+     ],
+     "say": "La machine d'Ansible n'a plus que le port 22."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "unlink": [
+      {
+       "from": "c-hand",
+       "to": "c-tfvm"
+      },
+      {
+       "from": "c-hand",
+       "to": "c-anvm"
+      }
+     ],
+     "hide": [
+      "c-hand"
+     ],
+     "show": [
+      "c-orphan"
+     ],
+     "say": "Les deux ne voient que ce qu'ils gèrent : une ressource **créée à la main**, dans aucun code, leur échappe."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "destroy",
+   "label": "Détruire",
+   "title": "Tout enlever",
+   "body": [
+    "La machine ne sert plus : on la supprime."
+   ],
+   "show": [
+    "d-tf",
+    "d-tft",
+    "d-an",
+    "d-ant",
+    "d-tfvm",
+    "d-anvm"
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "d-destroy"
+     ],
+     "link": [
+      {
+       "from": "d-tft",
+       "to": "d-destroy"
+      },
+      {
+       "from": "d-destroy",
+       "to": "d-tfvm"
+      }
+     ],
+     "say": "Terraform sait ce qu'il a créé : `destroy` lit le **state** et supprime tout."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "send",
+     "path": [
+      "d-destroy",
+      "d-tfvm"
+     ],
+     "label": "supprimer"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "d-tfvm",
+       "tone": "r",
+       "sub": "supprimée"
+      }
+     ],
+     "say": "La machine disparaît."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "d-inverse"
+     ],
+     "link": [
+      {
+       "from": "d-ant",
+       "to": "d-inverse"
+      },
+      {
+       "from": "d-inverse",
+       "to": "d-anvm"
+      }
+     ],
+     "say": "Ansible n'a rien noté : on écrit un **play inverse**, ressource par ressource."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "send",
+     "path": [
+      "d-inverse",
+      "d-anvm"
+     ],
+     "label": "state: absent"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "d-anvm",
+       "tone": "r",
+       "sub": "supprimée, si le play est complet"
+      }
+     ],
+     "say": "Ce qui manque au play inverse **reste** dans le cloud, et se paie."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "inventory",
+   "label": "Inventaire",
+   "title": "Qui dit à Ansible où est la machine",
+   "body": [
+    "Une machine créée dans le cloud n'a pas d'adresse connue d'avance."
+   ],
+   "show": [
+    "e-tf",
+    "e-an",
+    "e-cloud",
+    "e-vm"
+   ],
+   "links": [
+    {
+     "from": "e-tf",
+     "to": "e-vm"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "e-out"
+     ],
+     "link": [
+      {
+       "from": "e-tf",
+       "to": "e-out"
+      },
+      {
+       "from": "e-out",
+       "to": "e-an"
+      }
+     ],
+     "say": "Première façon : Terraform **écrit l'inventaire** à partir de son state."
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "scene",
+     "show": [
+      "e-plug"
+     ],
+     "link": [
+      {
+       "from": "e-plug",
+       "to": "e-vm"
+      },
+      {
+       "from": "e-plug",
+       "to": "e-an"
+      }
+     ],
+     "say": "Seconde façon : un **inventaire dynamique** interroge le cloud à chaque lancement."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "send",
+     "path": [
+      "e-plug",
+      "e-vm"
+     ],
+     "label": "role=web ?",
+     "reply": "trouvée",
+     "explain": [
+      "Il demande au cloud les machines qui portent l'**étiquette**…",
+      "…même créées à la main."
+     ]
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "e-vm",
+       "tone": "g"
+      }
+     ],
+     "say": "La machine est dans l'inventaire."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "send",
+     "path": [
+      "e-plug",
+      "e-an"
+     ],
+     "label": "liste des machines",
+     "explain": [
+      "L'inventaire rend à Ansible la liste des machines, qu'il joint ensuite en **SSH**."
+     ]
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  }
+ ]
+}

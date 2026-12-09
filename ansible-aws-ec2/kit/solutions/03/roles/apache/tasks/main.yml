@@ -1,0 +1,58 @@
+- name: Installer les paquets
+  ansible.builtin.apt:
+    name: "{{ web_packages }}"
+    state: present
+    update_cache: true
+
+- name: Installer passlib, dont htpasswd a besoin
+  ansible.builtin.apt:
+    name: python3-passlib
+    state: present
+
+- name: Créer le compte admin
+  community.general.htpasswd:
+    path: "{{ htpasswd_path }}"
+    name: admin
+    password: "{{ admin_password }}"
+    owner: root
+    group: www-data
+    mode: "0640"
+
+- name: Générer la page d'accueil
+  ansible.builtin.template:
+    src: "index.html.j2"
+    dest: /var/www/html/index.html
+    mode: "0644"
+
+- name: Changer le site Apache, avec retour arrière
+  block:
+    - name: Générer le site Apache
+      ansible.builtin.template:
+        src: site.conf.j2
+        dest: /etc/apache2/sites-available/000-default.conf
+        mode: "0644"
+        backup: true
+      register: site_conf
+      notify: Recharger Apache
+
+    - name: Faire tester la configuration par Apache
+      ansible.builtin.command: "apache2ctl configtest"
+      changed_when: false
+  rescue:
+    - name: Remettre le site sauvegardé
+      ansible.builtin.copy:
+        src: "{{ site_conf.backup_file }}"
+        dest: /etc/apache2/sites-available/000-default.conf
+        remote_src: true
+        mode: "0644"
+      when: site_conf.backup_file is defined
+
+    - name: Signaler l'échec
+      ansible.builtin.fail:
+        msg: "Apache refuse le nouveau site, l'ancien est remis."
+
+- name: Démarrer Apache
+  ansible.builtin.service:
+    name: apache2
+    state: started
+    enabled: true

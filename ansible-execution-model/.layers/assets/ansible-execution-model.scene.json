@@ -1,0 +1,1232 @@
+{
+ "format": "bl-scenes/0.3",
+ "id": "ansible-execution-model",
+ "title": "Comment Ansible exécute une tâche",
+ "lang": "fr",
+ "kit": "plan",
+ "legend": [
+  {
+   "tone": "v",
+   "label": "fichiers écrits"
+  },
+  {
+   "tone": "b",
+   "label": "Ansible"
+  },
+  {
+   "tone": "g",
+   "label": "ok"
+  },
+  {
+   "tone": "y",
+   "label": "changed"
+  },
+  {
+   "tone": "r",
+   "label": "failed, retiré"
+  }
+ ],
+ "entities": [
+  {
+   "id": "a-ctrl",
+   "kind": "layer",
+   "at": [
+    -9,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    11,
+    14,
+    1
+   ],
+   "title": "poste de contrôle",
+   "sub": "là où l'on lance Ansible"
+  },
+  {
+   "id": "a-play",
+   "kind": "node",
+   "at": [
+    0,
+    0.4
+   ],
+   "tone": "v",
+   "size": [
+    9,
+    2.8,
+    1
+   ],
+   "in": "a-ctrl",
+   "title": "site.yml",
+   "sub": "le playbook : quoi faire",
+   "detail": "Le **playbook** liste des **plays** ; chaque play vise un groupe de l'inventaire et enchaîne des **tâches**."
+  },
+  {
+   "id": "a-inv",
+   "kind": "node",
+   "at": [
+    0,
+    4.2
+   ],
+   "tone": "v",
+   "size": [
+    9,
+    2.8,
+    1
+   ],
+   "in": "a-ctrl",
+   "title": "inventory.ini",
+   "sub": "l'inventaire : où",
+   "detail": "L'**inventaire** liste les cibles (**hôtes**), rangées en **groupes**, avec leurs variables de connexion."
+  },
+  {
+   "id": "a-core",
+   "kind": "node",
+   "at": [
+    0,
+    -3.2
+   ],
+   "tone": "b",
+   "size": [
+    9,
+    2.4,
+    1
+   ],
+   "in": "a-ctrl",
+   "title": "ansible-core",
+   "sub": "le moteur"
+  },
+  {
+   "id": "a-web",
+   "kind": "layer",
+   "at": [
+    8,
+    -4.5
+   ],
+   "tone": "n",
+   "size": [
+    10,
+    8,
+    1
+   ],
+   "title": "groupe web"
+  },
+  {
+   "id": "a-w1",
+   "kind": "node",
+   "at": [
+    0,
+    -0.6
+   ],
+   "tone": "n",
+   "size": [
+    8,
+    2.2,
+    1
+   ],
+   "in": "a-web",
+   "title": "hôte",
+   "sub": "web1"
+  },
+  {
+   "id": "a-w2",
+   "kind": "node",
+   "at": [
+    0,
+    2.2
+   ],
+   "tone": "n",
+   "size": [
+    8,
+    2.2,
+    1
+   ],
+   "in": "a-web",
+   "title": "hôte",
+   "sub": "web2"
+  },
+  {
+   "id": "a-db",
+   "kind": "layer",
+   "at": [
+    8,
+    5
+   ],
+   "tone": "n",
+   "size": [
+    10,
+    5.5,
+    1
+   ],
+   "title": "groupe db"
+  },
+  {
+   "id": "a-d1",
+   "kind": "node",
+   "at": [
+    0,
+    0.8
+   ],
+   "tone": "n",
+   "size": [
+    8,
+    2.2,
+    1
+   ],
+   "in": "a-db",
+   "title": "hôte",
+   "sub": "db1"
+  },
+  {
+   "id": "b-play",
+   "kind": "node",
+   "at": [
+    -12,
+    0
+   ],
+   "tone": "v",
+   "size": [
+    8,
+    3,
+    1
+   ],
+   "title": "site.yml",
+   "sub": "le même playbook"
+  },
+  {
+   "id": "b-core",
+   "kind": "node",
+   "at": [
+    -3,
+    0
+   ],
+   "tone": "b",
+   "size": [
+    6.5,
+    3,
+    1
+   ],
+   "title": "ansible-core"
+  },
+  {
+   "id": "b-srv-plug",
+   "kind": "node",
+   "at": [
+    6,
+    -6.3
+   ],
+   "tone": "b",
+   "size": [
+    8.5,
+    2.6,
+    1
+   ],
+   "title": "ssh",
+   "sub": "plugin de connexion"
+  },
+  {
+   "id": "b-srv",
+   "kind": "node",
+   "at": [
+    15,
+    -6.3
+   ],
+   "tone": "n",
+   "size": [
+    7.5,
+    2.6,
+    1
+   ],
+   "title": "serveur Linux",
+   "detail": "Un serveur ou une machine virtuelle : la connexion par défaut, **SSH**."
+  },
+  {
+   "id": "b-ctn-plug",
+   "kind": "node",
+   "at": [
+    6,
+    -2.0999999999999996
+   ],
+   "tone": "b",
+   "size": [
+    8.5,
+    2.6,
+    1
+   ],
+   "title": "community.docker.docker"
+  },
+  {
+   "id": "b-ctn",
+   "kind": "node",
+   "at": [
+    15,
+    -2.0999999999999996
+   ],
+   "tone": "n",
+   "size": [
+    7.5,
+    2.6,
+    1
+   ],
+   "title": "conteneur Docker",
+   "detail": "Un conteneur joint par l'API de Docker, **sans SSH** : la collection `community.docker` fournit ce plugin."
+  },
+  {
+   "id": "b-win-plug",
+   "kind": "node",
+   "at": [
+    6,
+    2.1000000000000005
+   ],
+   "tone": "b",
+   "size": [
+    8.5,
+    2.6,
+    1
+   ],
+   "title": "winrm"
+  },
+  {
+   "id": "b-win",
+   "kind": "node",
+   "at": [
+    15,
+    2.1000000000000005
+   ],
+   "tone": "n",
+   "size": [
+    7.5,
+    2.6,
+    1
+   ],
+   "title": "Windows",
+   "detail": "Un poste ou un serveur Windows, joint par **WinRM**."
+  },
+  {
+   "id": "b-loc-plug",
+   "kind": "node",
+   "at": [
+    6,
+    6.300000000000002
+   ],
+   "tone": "b",
+   "size": [
+    8.5,
+    2.6,
+    1
+   ],
+   "title": "local"
+  },
+  {
+   "id": "b-loc",
+   "kind": "node",
+   "at": [
+    15,
+    6.300000000000002
+   ],
+   "tone": "n",
+   "size": [
+    7.5,
+    2.6,
+    1
+   ],
+   "title": "le poste lui-même",
+   "detail": "Les tâches tournent sur le poste de contrôle : utile pour appeler l'API d'un cloud."
+  },
+  {
+   "id": "c-ctrl",
+   "kind": "layer",
+   "at": [
+    -9,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    10,
+    10,
+    1
+   ],
+   "title": "poste de contrôle"
+  },
+  {
+   "id": "c-task",
+   "kind": "node",
+   "at": [
+    0,
+    -1.5
+   ],
+   "tone": "v",
+   "size": [
+    8,
+    2.6,
+    1
+   ],
+   "in": "c-ctrl",
+   "title": "tâche",
+   "sub": "nginx doit être installé"
+  },
+  {
+   "id": "c-mod",
+   "kind": "node",
+   "at": [
+    0,
+    2.2
+   ],
+   "tone": "b",
+   "size": [
+    8,
+    2.6,
+    1
+   ],
+   "in": "c-ctrl",
+   "title": "module apt",
+   "sub": "un petit programme Python",
+   "detail": "Chaque tâche appelle un **module** : `apt`, `copy`, `service`… C'est lui qui sait vérifier et corriger."
+  },
+  {
+   "id": "c-tgt",
+   "kind": "layer",
+   "at": [
+    9,
+    0
+   ],
+   "tone": "n",
+   "size": [
+    10,
+    10,
+    1
+   ],
+   "title": "cible",
+   "sub": "web1"
+  },
+  {
+   "id": "c-py",
+   "kind": "node",
+   "at": [
+    0,
+    -1.5
+   ],
+   "tone": "n",
+   "size": [
+    8,
+    2.6,
+    1
+   ],
+   "in": "c-tgt",
+   "title": "Python",
+   "sub": "sur la cible"
+  },
+  {
+   "id": "c-copy",
+   "kind": "node",
+   "at": [
+    0,
+    2.2
+   ],
+   "tone": "b",
+   "size": [
+    8,
+    2.6,
+    1
+   ],
+   "in": "c-tgt",
+   "title": "copie du module",
+   "sub": "dossier temporaire"
+  },
+  {
+   "id": "d-play",
+   "kind": "layer",
+   "at": [
+    -7,
+    0.5
+   ],
+   "tone": "n",
+   "size": [
+    12.5,
+    16,
+    1
+   ],
+   "title": "site.yml",
+   "sub": "le playbook : ses tâches, dans l'ordre",
+   "detail": "Le **playbook** englobe les tâches : `ansible-playbook` les joue dans l'ordre du fichier, sur chaque cible."
+  },
+  {
+   "id": "d-t1",
+   "kind": "node",
+   "at": [
+    0,
+    -4
+   ],
+   "tone": "n",
+   "size": [
+    10,
+    2.6,
+    1
+   ],
+   "in": "d-play",
+   "title": "installer nginx",
+   "sub": "tâche 1"
+  },
+  {
+   "id": "d-t2",
+   "kind": "node",
+   "at": [
+    0,
+    0.5
+   ],
+   "tone": "n",
+   "size": [
+    10,
+    2.6,
+    1
+   ],
+   "in": "d-play",
+   "title": "déposer site.conf",
+   "sub": "tâche 2"
+  },
+  {
+   "id": "d-t3",
+   "kind": "node",
+   "at": [
+    0,
+    5
+   ],
+   "tone": "n",
+   "size": [
+    10,
+    2.6,
+    1
+   ],
+   "in": "d-play",
+   "title": "démarrer nginx",
+   "sub": "tâche 3"
+  },
+  {
+   "id": "e-book",
+   "kind": "layer",
+   "at": [
+    -9,
+    -3
+   ],
+   "tone": "n",
+   "size": [
+    11.5,
+    6.5,
+    1
+   ],
+   "title": "site.yml",
+   "sub": "le playbook"
+  },
+  {
+   "id": "e-tng",
+   "kind": "node",
+   "at": [
+    0,
+    0.9
+   ],
+   "tone": "v",
+   "size": [
+    9.5,
+    2.6,
+    1
+   ],
+   "in": "e-book",
+   "title": "tâche",
+   "sub": "nginx : présent"
+  },
+  {
+   "id": "e-tab",
+   "kind": "node",
+   "at": [
+    0,
+    0.9
+   ],
+   "tone": "v",
+   "size": [
+    9.5,
+    2.6,
+    1
+   ],
+   "in": "e-book",
+   "title": "tâche",
+   "sub": "nginx : absent"
+  },
+  {
+   "id": "e-core",
+   "kind": "node",
+   "at": [
+    -9,
+    4.5
+   ],
+   "tone": "b",
+   "size": [
+    11.5,
+    2.6,
+    1
+   ],
+   "title": "Ansible",
+   "sub": "aucune mémoire",
+   "detail": "Ansible ne garde **aucun fichier** de ce qu'il a fait : pas de state. Il ne connaît que les tâches du playbook en cours."
+  },
+  {
+   "id": "e-tgt",
+   "kind": "layer",
+   "at": [
+    8,
+    0.5
+   ],
+   "tone": "n",
+   "size": [
+    10,
+    9,
+    1
+   ],
+   "title": "cible"
+  },
+  {
+   "id": "e-ng",
+   "kind": "node",
+   "at": [
+    0,
+    -1.2
+   ],
+   "tone": "n",
+   "size": [
+    8,
+    2.4,
+    1
+   ],
+   "in": "e-tgt",
+   "title": "nginx",
+   "sub": "absent"
+  },
+  {
+   "id": "e-cur",
+   "kind": "node",
+   "at": [
+    0,
+    2
+   ],
+   "tone": "n",
+   "size": [
+    8,
+    2.4,
+    1
+   ],
+   "in": "e-tgt",
+   "title": "curl",
+   "sub": "installé à la main"
+  }
+ ],
+ "steps": [
+  {
+   "id": "inventory",
+   "label": "Inventaire",
+   "title": "Le playbook dit quoi, l'inventaire dit où",
+   "body": [
+    "Tout part du poste de contrôle."
+   ],
+   "show": [
+    "a-ctrl",
+    "a-play",
+    "a-inv",
+    "a-core"
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "a-web",
+      "a-w1",
+      "a-w2",
+      "a-db",
+      "a-d1"
+     ],
+     "say": "L'**inventaire** liste les cibles, rangées en **groupes** : web et db."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "a-play",
+       "sub": "hosts: web"
+      }
+     ],
+     "say": "Le **playbook** vise un groupe : `hosts: web`."
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "scene",
+     "link": [
+      {
+       "from": "a-core",
+       "to": "a-w1"
+      },
+      {
+       "from": "a-core",
+       "to": "a-w2"
+      }
+     ],
+     "set": [
+      {
+       "id": "a-d1",
+       "dim": true
+      }
+     ],
+     "say": "Le moteur croise les deux : seuls web1 et web2 recevront les tâches."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "connection",
+   "label": "Connexion",
+   "title": "Un plugin de connexion par sorte de cible",
+   "body": [
+    "Le playbook ne change pas ; la façon de joindre la cible, si."
+   ],
+   "show": [
+    "b-play",
+    "b-core"
+   ],
+   "links": [
+    {
+     "from": "b-play",
+     "to": "b-core"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "show": [
+      "b-srv-plug",
+      "b-srv"
+     ],
+     "link": [
+      {
+       "from": "b-core",
+       "to": "b-srv-plug"
+      },
+      {
+       "from": "b-srv-plug",
+       "to": "b-srv"
+      }
+     ],
+     "say": "Ansible joint chaque cible par un **plugin de connexion**, choisi dans l'inventaire."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "show": [
+      "b-ctn-plug",
+      "b-ctn"
+     ],
+     "link": [
+      {
+       "from": "b-core",
+       "to": "b-ctn-plug"
+      },
+      {
+       "from": "b-ctn-plug",
+       "to": "b-ctn"
+      }
+     ],
+     "say": "Un conteneur ? Le plugin `community.docker.docker` passe par Docker, **sans SSH**."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "show": [
+      "b-win-plug",
+      "b-win",
+      "b-loc-plug",
+      "b-loc"
+     ],
+     "link": [
+      {
+       "from": "b-core",
+       "to": "b-win-plug"
+      },
+      {
+       "from": "b-win-plug",
+       "to": "b-win"
+      },
+      {
+       "from": "b-core",
+       "to": "b-loc-plug"
+      },
+      {
+       "from": "b-loc-plug",
+       "to": "b-loc"
+      }
+     ],
+     "say": "Le poste lui-même ou Windows : d'autres plugins. Windows a aussi ses propres modules, `win_*`."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "b-srv",
+       "sub": "ansible_connection=ssh"
+      }
+     ],
+     "say": "C'est la ligne `ansible_connection` de l'inventaire qui décide, cible par cible."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "task",
+   "label": "Une tâche",
+   "title": "Le trajet d'une tâche",
+   "body": [
+    "Ce que fait Ansible pour chaque tâche, sur chaque cible."
+   ],
+   "show": [
+    "c-ctrl",
+    "c-task",
+    "c-mod",
+    "c-tgt",
+    "c-py"
+   ],
+   "links": [
+    {
+     "from": "c-task",
+     "to": "c-mod"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "c-mod",
+       "label": "gère les paquets"
+      }
+     ],
+     "say": "La tâche appelle un **module** : ici `apt`, qui gère les paquets."
+    },
+    {
+     "do": "scene",
+     "link": [
+      {
+       "from": "c-mod",
+       "to": "c-tgt"
+      }
+     ],
+     "say": "Il se connecte à la cible."
+    },
+    {
+     "do": "send",
+     "path": [
+      "c-mod",
+      "c-tgt"
+     ],
+     "label": "connexion + copie",
+     "explain": [
+      "Ansible se connecte à la cible et y **copie** le module."
+     ]
+    },
+    {
+     "do": "scene",
+     "show": [
+      "c-copy"
+     ],
+     "link": [
+      {
+       "from": "c-mod",
+       "to": "c-copy"
+      }
+     ],
+     "say": "Le module arrive dans un dossier temporaire de la cible."
+    },
+    {
+     "do": "scene",
+     "link": [
+      {
+       "from": "c-py",
+       "to": "c-copy"
+      }
+     ],
+     "say": "Python, **sur la cible**, l'exécute : le module vérifie, puis corrige si besoin."
+    },
+    {
+     "do": "scene",
+     "link": [
+      {
+       "from": "c-copy",
+       "to": "c-task"
+      }
+     ]
+    },
+    {
+     "do": "send",
+     "path": [
+      "c-copy",
+      "c-task"
+     ],
+     "label": "résultat JSON",
+     "explain": [
+      "Le module renvoie son résultat en **JSON** : ok, changed ou failed, et des détails."
+     ]
+    },
+    {
+     "do": "scene",
+     "hide": [
+      "c-copy"
+     ],
+     "set": [
+      {
+       "id": "c-task",
+       "tone": "y",
+       "sub": "changed"
+      }
+     ],
+     "say": "Le module copié est effacé : **rien ne reste** sur la cible, pas d'agent."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "label": "Le récap",
+   "title": "ok, changed, failed",
+   "body": [
+    "Trois tâches sur une cible, et le récap qui les résume."
+   ],
+   "show": [
+    "d-play",
+    "d-t1",
+    "d-t2",
+    "d-t3"
+   ],
+   "widgets": [
+    {
+     "kind": "terminal",
+     "title": "terminal",
+     "prompt": "ops@poste",
+     "cwd": "~/infra"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "type",
+     "text": "ansible-playbook -i inventory.ini site.yml"
+    },
+    {
+     "do": "output",
+     "text": "changed: [web1]"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "d-t1",
+       "tone": "y",
+       "sub": "changed"
+      }
+     ],
+     "say": "nginx était absent : le module l'installe, la tâche est **changed**."
+    },
+    {
+     "do": "output",
+     "text": "ok: [web1]"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "d-t2",
+       "tone": "g",
+       "sub": "ok"
+      }
+     ],
+     "say": "Le fichier était déjà le bon : rien à faire, la tâche est **ok**."
+    },
+    {
+     "do": "output",
+     "text": "fatal: [web1]: FAILED!",
+     "as": "error"
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "d-t3",
+       "tone": "r",
+       "sub": "failed"
+      }
+     ],
+     "say": "Le service refuse de démarrer : **failed**, et Ansible s'arrête pour cette cible."
+    },
+    {
+     "do": "scene",
+     "hud": [
+      {
+       "label": "récap web1",
+       "value": "ok=2 changed=1 failed=1"
+      }
+     ],
+     "say": "Le **récap** compte les tâches de chaque cible : `ok=2`, car **ok compte aussi les changed**."
+    },
+    {
+     "do": "output",
+     "text": "web1 : ok=2 changed=1 unreachable=0 failed=1"
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  },
+  {
+   "id": "nostate",
+   "label": "Sans state",
+   "title": "Pas de mémoire, pas de destroy",
+   "body": [
+    "Ansible ne garde aucune trace de ce qu'il a fait."
+   ],
+   "show": [
+    "e-book",
+    "e-tng",
+    "e-core",
+    "e-tgt",
+    "e-ng",
+    "e-cur"
+   ],
+   "links": [
+    {
+     "from": "e-book",
+     "to": "e-core"
+    },
+    {
+     "from": "e-core",
+     "to": "e-tgt"
+    }
+   ],
+   "script": [
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "e-core",
+       "sub": "lit la tâche"
+      }
+     ],
+     "say": "Premier passage : Ansible lit la tâche, puis va voir la cible."
+    },
+    {
+     "do": "send",
+     "path": [
+      "e-core",
+      "e-ng"
+     ],
+     "label": "nginx présent ?",
+     "reply": "non",
+     "explain": [
+      "Il demande à la cible si nginx est là…",
+      "…il n'y est pas."
+     ]
+    },
+    {
+     "do": "send",
+     "path": [
+      "e-core",
+      "e-ng"
+     ],
+     "label": "installer nginx",
+     "explain": [
+      "Il l'installe : la tâche est **changed**."
+     ]
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "e-ng",
+       "tone": "g",
+       "sub": "installé"
+      }
+     ],
+     "say": "nginx est installé."
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "e-core",
+       "sub": "aucune mémoire"
+      }
+     ],
+     "say": "Ansible ne **note rien** de ce qu'il a fait : il n'a **pas de state**."
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "e-tng",
+       "tone": "r",
+       "sub": "retirée"
+      }
+     ],
+     "say": "On **retire** la tâche nginx du playbook."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "hide": [
+      "e-tng"
+     ],
+     "set": [
+      {
+       "id": "e-book",
+       "sub": "aucune tâche"
+      },
+      {
+       "id": "e-core",
+       "sub": "rien à faire"
+      }
+     ],
+     "say": "Le playbook est vide : relancé, Ansible n'a **rien à demander**."
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "e-ng",
+       "sub": "toujours installé"
+      }
+     ],
+     "say": "Il ne sait pas qu'il avait installé nginx : nginx **reste** installé."
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "scene",
+     "show": [
+      "e-tab"
+     ],
+     "set": [
+      {
+       "id": "e-book",
+       "sub": "le playbook"
+      },
+      {
+       "id": "e-core",
+       "sub": "aucune mémoire"
+      }
+     ],
+     "say": "Pour l'enlever, on **écrit** l'état voulu inverse : une tâche `state: absent`."
+    },
+    {
+     "do": "send",
+     "path": [
+      "e-core",
+      "e-ng"
+     ],
+     "label": "supprimer nginx",
+     "explain": [
+      "Ansible applique la nouvelle tâche : il supprime le paquet."
+     ]
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "e-ng",
+       "tone": "g",
+       "sub": "absent, comme voulu"
+      },
+      {
+       "id": "e-tab",
+       "tone": "y",
+       "sub": "nginx : absent, changed"
+      }
+     ],
+     "say": "nginx est supprimé : la tâche est **changed**."
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "scene",
+     "set": [
+      {
+       "id": "e-cur",
+       "sub": "invisible pour Ansible"
+      }
+     ],
+     "say": "curl, installé à la main, n'est dans **aucune tâche** : Ansible ne le regarde jamais."
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  }
+ ]
+}

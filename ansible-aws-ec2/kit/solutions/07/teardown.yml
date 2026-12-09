@@ -1,0 +1,26 @@
+- name: Détruire la machine web sur AWS
+  hosts: localhost
+  gather_facts: false
+  vars:
+    aws_region: eu-west-3
+    machine_name: layers-ansible-web
+  tasks:
+    - name: Supprimer la machine
+      amazon.aws.ec2_instance:
+        region: "{{ aws_region }}"
+        filters:
+          "tag:Name": "{{ machine_name }}"
+        state: absent
+        wait: true
+
+    - name: Supprimer le security group
+      amazon.aws.ec2_security_group:
+        region: "{{ aws_region }}"
+        name: "{{ machine_name }}"
+        state: absent
+
+    - name: Supprimer la paire de clés
+      amazon.aws.ec2_key:
+        region: "{{ aws_region }}"
+        name: byte-layers-ansible
+        state: absent

@@ -1,0 +1,5 @@
+site_title: "Mon beau site"
+admin_email: "web@example.com"
+web_packages:
+  - apache2
+  - curl

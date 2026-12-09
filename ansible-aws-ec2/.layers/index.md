@@ -1,0 +1,56 @@
+---
+title: "Créer et configurer une machine EC2 avec Ansible"
+description: "Lab Ansible sur AWS : créer une machine EC2 gratuite à Paris avec la collection amazon.aws, la retrouver par un inventaire dynamique, la configurer en SSH avec le rôle apache rendu multi-distribution, la détruire par un playbook inverse, et, en option, comparer avec la même machine créée par Terraform."
+tags:
+  - lab
+  - ansible
+  - aws
+  - cloud
+difficulty: intermediate
+duration: 60
+introTitle: "Le lab"
+requires: "0.4.0"
+options:
+  allowManualProgress: false
+  autoCompleteOnNext: unverifiable
+contract:
+  goal: "Créer une machine EC2 avec Ansible, la retrouver par un inventaire dynamique, la configurer en SSH avec le rôle apache rendu multi-distribution, la détruire par un playbook inverse, et, en option, comparer avec la même machine créée par Terraform."
+  goal_verbs: [install, configure, run, connect, observe]
+  level: intermediate
+  profile: [learner, professional]
+  knows: ["un compte AWS et une clé d'accès dans un profil (terraform-aws-ec2 ou équivalent)", "SSH : clé, connexion", "les rôles Ansible (ansible-roles)"]
+  subject: [amazon.aws, boto3, ec2_key, ec2_security_group, ec2_instance, exact_count, tags, "hosts: localhost", inventaire dynamique, aws_ec2, keyed_groups, "ansible-inventory --graph", ansible_user, ec2-user, become, dnf, package, include_vars, "state: absent"]
+  scaffold: kit
+  scaffold_reason: "Le rôle apache du lab 4 est repris tel quel puis rendu multi-distribution ; tout ce qui touche AWS s'écrit dans le lab."
+  exercise: write
+  delivery: platform
+  validated_by: boris
+  validated_on: 2026-12-09
+---
+
+Jusqu'ici, Ansible configurait un conteneur que Docker avait créé. Il sait aussi **créer** l'infrastructure : une machine, son pare-feu, sa clé SSH, chez un fournisseur de cloud. Ce lab le fait sur AWS, avec une machine **EC2** de l'offre gratuite à Paris, puis la configure avec le rôle `apache` du lab [Structurer un projet Ansible en rôles](https://byte-layers.com/fr/labs/ansible-roles), cette fois en **SSH** et sur **Amazon Linux**. Le même rôle sert un conteneur Debian et une machine cloud : seule la connexion change. Ce que Terraform ferait autrement est expliqué dans le bit [Terraform et Ansible, face à face](https://byte-layers.com/fr/bits/terraform-vs-ansible).
+
+```mermaid
+flowchart LR
+    P["Votre poste<br/>Ansible + boto3"] -- "API AWS<br/>(provision.yml)" --> A["AWS eu-west-3<br/>clé, pare-feu, machine"]
+    P -- "inventaire dynamique<br/>(aws_ec2.yml)" --> A
+    P -- "SSH ec2-user<br/>(site.yml)" --> M["Machine EC2<br/>Amazon Linux 2023 + Apache"]
+```
+
+| Étape | Ce que vous faites | Rôle |
+|---|---|---|
+| 01 | Préparer le poste : boto3, la collection AWS, le projet, une clé SSH | objectif |
+| 02 | Créer la clé, le pare-feu et la machine avec Ansible | objectif et une expérience |
+| 03 | Retrouver la machine par un inventaire dynamique | objectif |
+| 04 | Rendre le rôle `apache` multi-distribution | objectif |
+| 05 | Configurer la machine en SSH, tester la page | objectif et une expérience |
+| 06 | En option : la même machine créée par Terraform | expérience |
+| 07 | Tout détruire par un playbook inverse | objectif |
+
+**Niveau** : vous avez écrit des rôles Ansible, vous savez vous connecter en SSH avec une clé, et vous avez un accès AWS. Chaque fichier part d'un squelette avec des `# TODO` qui nomment le module ou l'option à utiliser ; un indice et une solution sont là en recours. L'étape 04 est moins guidée : la technique est celle du rôle `geerlingguy.apache`, que vous avez lu au lab précédent.
+
+**Ce qu'il faut** : Ansible, Python, `ssh`, `curl`, le dossier `~/byte-layers/ansible/web` du lab précédent (ou son rattrapage), et un **accès AWS** dans `~/.aws/credentials` : une clé d'accès d'un utilisateur IAM qui a le droit de gérer EC2, comme à l'étape 01 du lab [Créer une machine EC2 gratuite avec Terraform](https://byte-layers.com/fr/labs/terraform-aws-ec2).
+
+**Ce que ça coûte** : rien dans l'offre gratuite d'AWS ou sur un compte de formation, si vous allez jusqu'à l'étape 07, qui détruit tout. Une machine oubliée continue de tourner, et de compter.
+
+**Vos fichiers** vivent dans `~/byte-layers/ansible/ec2`. La clé SSH du lab est dans `~/.ssh/byte-layers-ansible` ; la dernière étape dit comment la retirer.

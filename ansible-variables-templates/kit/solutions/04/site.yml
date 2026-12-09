@@ -1,0 +1,42 @@
+- name: Amorcer Python
+  ansible.builtin.import_playbook: bootstrap.yml
+
+- name: Installer le serveur web
+  hosts: web
+  tasks:
+    - name: Afficher la cible
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }} : {{ ansible_facts['os_family'] }}, titre {{ site_title }}"
+
+    - name: Installer les paquets
+      ansible.builtin.apt:
+        name: "{{ item }}"
+        state: present
+        update_cache: true
+      loop: "{{ web_packages }}"
+      when: ansible_facts['os_family'] == "Debian"
+
+    - name: Générer la page d'accueil
+      ansible.builtin.template:
+        src: templates/index.html.j2
+        dest: /var/www/html/index.html
+        mode: "0644"
+
+    - name: Générer le site Apache
+      ansible.builtin.template:
+        src: templates/site.conf.j2
+        dest: /etc/apache2/sites-available/000-default.conf
+        mode: "0644"
+      notify: Recharger Apache
+
+    - name: Démarrer Apache
+      ansible.builtin.service:
+        name: apache2
+        state: started
+        enabled: true
+
+  handlers:
+    - name: Recharger Apache
+      ansible.builtin.service:
+        name: apache2
+        state: reloaded

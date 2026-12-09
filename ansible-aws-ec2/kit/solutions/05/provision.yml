@@ -1,0 +1,56 @@
+- name: Créer la machine web sur AWS
+  hosts: localhost
+  gather_facts: false
+  vars:
+    aws_region: eu-west-3
+    machine_name: layers-ansible-web
+  tasks:
+    - name: Trouver mon adresse IP publique
+      ansible.builtin.uri:
+        url: https://checkip.amazonaws.com
+        return_content: true
+      register: my_ip
+
+    - name: Envoyer la clé SSH publique à AWS
+      amazon.aws.ec2_key:
+        region: "{{ aws_region }}"
+        name: byte-layers-ansible
+        key_material: "{{ lookup('ansible.builtin.file', '~/.ssh/byte-layers-ansible.pub') }}"
+
+    - name: Ouvrir SSH et HTTP à mon IP seulement
+      amazon.aws.ec2_security_group:
+        region: "{{ aws_region }}"
+        name: "{{ machine_name }}"
+        description: SSH et HTTP depuis une seule IP
+        rules:
+          - proto: tcp
+            ports: [22, 80]
+            cidr_ip: "{{ my_ip.content | trim }}/32"
+
+    - name: Trouver la dernière image Amazon Linux 2023
+      amazon.aws.ec2_ami_info:
+        region: "{{ aws_region }}"
+        owners: [amazon]
+        filters:
+          name: "al2023-ami-2023.*-kernel-*-x86_64"
+      register: amis
+
+    - name: Créer la machine
+      amazon.aws.ec2_instance:
+        region: "{{ aws_region }}"
+        name: "{{ machine_name }}"
+        image_id: "{{ (amis.images | sort(attribute='creation_date') | last).image_id }}"
+        instance_type: t3.micro
+        key_name: byte-layers-ansible
+        security_group: "{{ machine_name }}"
+        network:
+          assign_public_ip: true
+        exact_count: 1
+        tags:
+          Role: web
+        wait: true
+      register: ec2
+
+    - name: Afficher l'adresse de la machine
+      ansible.builtin.debug:
+        msg: "{{ machine_name }} : {{ ec2.instances[0].public_ip_address }}"
