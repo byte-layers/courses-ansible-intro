@@ -1,0 +1,8 @@
+apache_packages:
+  - httpd
+  - python3-passlib
+apache_service: httpd
+apache_site_path: /etc/httpd/conf.d/site.conf
+apache_group: apache
+htpasswd_path: /etc/httpd/.htpasswd
+apache_configtest: apachectl configtest

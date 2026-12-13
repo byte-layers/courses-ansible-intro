@@ -1,0 +1,12 @@
+- name: Amorcer Python
+  hosts: web
+  gather_facts: false
+  become: true
+  roles:
+    - bootstrap_python
+
+- name: Configurer le serveur web
+  hosts: web
+  become: true
+  roles:
+    - apache

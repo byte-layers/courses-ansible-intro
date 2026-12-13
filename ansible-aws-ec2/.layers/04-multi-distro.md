@@ -1,39 +1,44 @@
 ---
 title: "04 - Rendre le rôle apache multi-distribution"
-description: "Ranger les noms propres à chaque famille de système (paquets, service, chemins, groupe) dans vars/Debian.yml et vars/RedHat.yml, les charger avec include_vars selon les facts, et remplacer apt par package."
+description: "Ranger les noms propres à chaque famille de système (paquets, service, chemins, groupe) dans vars/Debian.yml et vars/RedHat.yml, trouver ceux d'Amazon Linux dans la documentation d'AWS, puis les charger avec include_vars selon le fact os_family."
 ---
 
-Le rôle `apache` a été écrit pour Debian : `apt`, le paquet `apache2`, le dossier `/etc/apache2`. Amazon Linux est de la famille **RedHat** : `dnf`, le paquet `httpd`, le dossier `/etc/httpd`. On ne réécrit pas le rôle : on sort ces noms dans un fichier de variables par famille, chargé selon les facts. Cette étape est un **objectif**, et la moins guidée du lab.
+Le rôle `apache` a été écrit pour Debian : `apt`, le paquet `apache2`, le dossier `/etc/apache2`. Amazon Linux est de la famille **RedHat** : `dnf`, d'autres noms de paquet, de service et de dossier. On ne réécrit pas le rôle : on sort ces noms dans un fichier de variables par famille, chargé selon les facts. Cette étape est un **objectif** : le rôle est le seul fichier repris du lab précédent qui change.
 
-## 04.1 - Écrire les variables de chaque famille
+## 04.1 - Demander sa famille à la machine
+
+<!-- goal: run, observe -->
+
+Ansible range chaque système dans une **famille** (`Debian`, `RedHat`, `Suse`…), qu'il lit dans les facts sous le nom `os_family`. Le conteneur des labs précédents tournait sous Debian 12.
+
+🧪 Prédisez la famille d'Amazon Linux, puis demandez-la à la machine. Le module `setup` collecte les facts ; `filter` n'en garde qu'un :
+
+```exec
+cd ~/byte-layers/ansible/ec2 && ansible web -m ansible.builtin.setup -a 'filter=ansible_os_family'
+```
+
+```quiz
+title: "Qu'avez-vous observé ?"
+tracksProgress: true
+showNotice: false
+questions:
+  - prompt: "Que répond la machine pour ansible_os_family ?"
+    answers:
+      - "RedHat"
+      - "Amazon"
+      - "Debian"
+    correct: 1
+    explanation: "La distribution est Amazon (ansible_distribution), mais la famille est RedHat : mêmes outils (dnf, rpm) et mêmes noms de paquets que Fedora et RHEL. C'est la famille qui choisira le fichier de variables."
+```
+
+## 04.2 - Écrire les variables de chaque famille
 
 <!-- goal: configure -->
 
-Voici ce qui diffère entre les deux familles, vérifié sur Debian 12 et Amazon Linux 2023 :
+Le rôle a besoin de six noms qui changent d'une famille à l'autre. Ceux de Debian sont ceux du lab précédent :
 
-| Variable | Debian | RedHat (Amazon Linux) |
-|---|---|---|
-| `apache_packages` | `apache2`, `curl`, `python3-passlib` | `httpd`, `python3-passlib` |
-| `apache_service` | `apache2` | `httpd` |
-| `apache_site_path` | `/etc/apache2/sites-available/000-default.conf` | `/etc/httpd/conf.d/site.conf` |
-| `apache_group` | `www-data` | `apache` |
-| `htpasswd_path` | `/etc/apache2/.htpasswd` | `/etc/httpd/.htpasswd` |
-| `apache_configtest` | `apache2ctl configtest` | `apachectl configtest` |
-
-Sur Amazon Linux, `curl` est déjà là, dans une version minimale qu'il vaut mieux ne pas remplacer.
-
-🚧 **À écrire** : créez `roles/apache/vars/Debian.yml` et `roles/apache/vars/RedHat.yml` dans `~/byte-layers/ansible/ec2`, chacun avec les six variables de sa colonne. `apache_packages` est une liste ; les autres sont des chaînes.
-
-📖 [Les variables d'un rôle : vars/](https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_reuse_roles.html#role-directory-structure)
-
-```hint
-Même forme que `defaults/main.yml` : `apache_service: httpd`, `apache_packages:` suivi de lignes `  - httpd`. Les deux fichiers ont les mêmes six noms, seules les valeurs changent.
-```
-
-````solution
-`roles/apache/vars/Debian.yml` :
-
-```yaml
+```exec
+cd ~/byte-layers/ansible/ec2 && mkdir -p roles/apache/vars && cat > roles/apache/vars/Debian.yml <<'EOF'
 apache_packages:
   - apache2
   - curl
@@ -43,8 +48,38 @@ apache_site_path: /etc/apache2/sites-available/000-default.conf
 apache_group: www-data
 htpasswd_path: /etc/apache2/.htpasswd
 apache_configtest: apache2ctl configtest
+EOF
 ```
 
+| Variable | Ce qu'elle nomme |
+|---|---|
+| `apache_packages` | les paquets à installer ; `python3-passlib` sert au module `htpasswd` |
+| `apache_service` | le service à démarrer et à recharger |
+| `apache_site_path` | le fichier de configuration du site |
+| `apache_group` | le groupe sous lequel tourne Apache, qui doit pouvoir lire le fichier des comptes |
+| `htpasswd_path` | le fichier des comptes |
+| `apache_configtest` | la commande qui fait vérifier sa configuration par Apache |
+
+Pour Amazon Linux, quatre valeurs sont données ; deux sont à trouver dans le tutoriel d'AWS qui installe Apache sur Amazon Linux 2023.
+
+🚧 **À compléter** : écrivez `~/byte-layers/ansible/ec2/roles/apache/vars/RedHat.yml` avec ce contenu, et remplacez chaque `____`.
+
+```yaml
+apache_packages:
+  - "____" # le paquet Apache : commande dnf install, Step 1 du tutoriel
+  - python3-passlib
+apache_service: httpd
+apache_site_path: /etc/httpd/conf.d/site.conf
+apache_group: "____" # le groupe d'Apache : commande usermod, Step 1
+htpasswd_path: /etc/httpd/.htpasswd
+apache_configtest: apachectl configtest
+```
+
+Sur Amazon Linux, `curl` est déjà là, dans une version minimale qu'il vaut mieux ne pas remplacer : il n'est pas dans la liste.
+
+📖 [AWS : installer un serveur LAMP sur Amazon Linux 2023, préparer le serveur](https://docs.aws.amazon.com/linux/al2023/ug/ec2-lamp-amazon-linux-2023.html#prepare-lamp-server-2023) · [les permissions des fichiers](https://docs.aws.amazon.com/linux/al2023/ug/ec2-lamp-amazon-linux-2023.html#setting-file-permissions-2023) · [Les variables d'un rôle : vars/](https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_reuse_roles.html#role-directory-structure)
+
+````solution
 `roles/apache/vars/RedHat.yml` :
 
 ```yaml
@@ -61,38 +96,21 @@ apache_configtest: apachectl configtest
 
 ```verify
 D=~/byte-layers/ansible/ec2/roles/apache/vars
-for f in Debian.yml RedHat.yml; do
-  [ -f "$D/$f" ] || { echo "Il manque $D/$f."; exit 1; }
-  for v in apache_packages apache_service apache_site_path apache_group htpasswd_path apache_configtest; do grep -q "^$v:" "$D/$f" || { echo "$f : il manque la variable $v."; exit 1; }; done
-done
-grep -Eq '^apache_service: *"?httpd"?' "$D/RedHat.yml" || { echo "RedHat.yml : le service s'appelle httpd."; exit 1; }
-grep -Eq '^htpasswd_path: *"?/etc/httpd/\.htpasswd"?' "$D/RedHat.yml" || { echo "RedHat.yml : htpasswd_path vaut /etc/httpd/.htpasswd."; exit 1; }
+for f in Debian.yml RedHat.yml; do [ -f "$D/$f" ] || { echo "Il manque $D/$f."; exit 1; }; done
+grep -q '____' "$D/RedHat.yml" && { echo "RedHat.yml : il reste une valeur ____ à remplir."; exit 1; }
+grep -Eq '^ *- *"?httpd"? *(#.*)?$' "$D/RedHat.yml" || { echo "RedHat.yml : le paquet Apache d'Amazon Linux n'est pas le bon (voyez la commande dnf install du tutoriel)."; exit 1; }
+grep -Eq '^apache_group: *"?apache"?' "$D/RedHat.yml" || { echo "RedHat.yml : apache_group n'est pas le bon (voyez la commande usermod du tutoriel)."; exit 1; }
 echo "Les variables des deux familles sont écrites."
 ```
 
-## 04.2 - Charger les variables et utiliser les noms génériques
+## 04.3 - Faire charger les variables par le rôle
 
 <!-- goal: configure -->
 
-Les tâches du rôle doivent maintenant : charger le bon fichier en premier, avec `include_vars` et le fact `os_family` ; installer par `ansible.builtin.package`, qui choisit `apt` ou `dnf` tout seul ; et remplacer chaque nom écrit en dur par sa variable. Le handler change aussi ; le template du site, lui, utilise déjà `htpasswd_path` depuis le lab précédent.
+Les tâches du rôle changent en trois points : elles chargent le bon fichier en premier, avec `include_vars` et le fact `os_family` ; elles installent par `ansible.builtin.package`, qui choisit `apt` ou `dnf` tout seul ; et chaque nom écrit en dur devient sa variable. Remplacez les tâches :
 
-🚧 **À écrire**, dans `~/byte-layers/ansible/ec2/roles/apache/` :
-
-1. En tête de `tasks/main.yml`, une tâche `ansible.builtin.include_vars` dont l'argument est `"{{ ansible_facts['os_family'] }}.yml"`.
-2. Les deux tâches `apt` remplacées par une seule tâche `ansible.builtin.package` qui installe `apache_packages`.
-3. Dans `tasks/main.yml` et `handlers/main.yml`, chaque `apache2`, chemin, groupe et commande de test remplacé par sa variable.
-4. Dans `defaults/main.yml`, la ligne `htpasswd_path` retirée : elle vit maintenant dans `vars/`.
-
-📖 [Le module include_vars](https://docs.ansible.com/ansible/latest/collections/ansible/builtin/include_vars_module.html) · [Le module package](https://docs.ansible.com/ansible/latest/collections/ansible/builtin/package_module.html)
-
-```hint
-`include_vars` cherche un nom relatif dans le dossier `vars/` du rôle : `"{{ ansible_facts['os_family'] }}.yml"` suffit. Pour le reste, cherchez `apache2`, `www-data`, `/etc/apache2` et `apache2ctl` dans le rôle : chaque occurrence devient `{{ apache_service }}`, `{{ apache_group }}`, `{{ apache_site_path }}` ou `{{ htpasswd_path }}`, et `"{{ apache_configtest }}"`.
-```
-
-````solution
-`roles/apache/tasks/main.yml` :
-
-```yaml
+```exec
+cd ~/byte-layers/ansible/ec2 && cat > roles/apache/tasks/main.yml <<'EOF'
 - name: Charger les noms propres à la famille du système
   ansible.builtin.include_vars: "{{ ansible_facts['os_family'] }}.yml"
 
@@ -148,37 +166,43 @@ Les tâches du rôle doivent maintenant : charger le bon fichier en premier, ave
     name: "{{ apache_service }}"
     state: started
     enabled: true
+EOF
 ```
 
-`roles/apache/handlers/main.yml` :
+`include_vars` cherche un nom relatif dans le dossier `vars/` du rôle : sur la machine EC2, `"{{ ansible_facts['os_family'] }}.yml"` vaut `RedHat.yml`.
 
-```yaml
+Le handler recharge le service par son nom générique :
+
+```exec
+cd ~/byte-layers/ansible/ec2 && cat > roles/apache/handlers/main.yml <<'EOF'
 - name: Recharger Apache
   ansible.builtin.service:
     name: "{{ apache_service }}"
     state: reloaded
+EOF
 ```
 
-`roles/apache/defaults/main.yml` :
+`htpasswd_path` vit maintenant dans `vars/`, propre à chaque famille : il sort des valeurs par défaut du rôle.
 
-```yaml
+```exec
+cd ~/byte-layers/ansible/ec2 && cat > roles/apache/defaults/main.yml <<'EOF'
 site_title: "Mon site"
 admin_email: "ops@example.com"
-web_packages:
-  - apache2
-  - curl
+EOF
 ```
-````
 
-⚖️ `web_packages`, dans `defaults/`, ne sert plus : les paquets viennent de `vars/`, qui ne se surcharge pas. Pour laisser le projet ajouter des paquets, on combinerait les deux listes, `apache_packages + web_packages`, en vidant celle de `defaults/`.
+Le template du site, lui, ne change pas : il utilise déjà `htpasswd_path` depuis le lab précédent.
+
+📖 [Le module include_vars](https://docs.ansible.com/ansible/latest/collections/ansible/builtin/include_vars_module.html) · [Le module package](https://docs.ansible.com/ansible/latest/collections/ansible/builtin/package_module.html)
+
+⚖️ Les variables de `vars/` passent avant celles de `group_vars` : un projet ne peut plus changer la liste des paquets. C'est voulu pour des noms qui décrivent le système ; pour laisser le projet ajouter des paquets, on combinerait deux listes, `apache_packages + web_packages`, la seconde dans `defaults/`.
 
 ```verify
 D=~/byte-layers/ansible/ec2/roles/apache
 grep -q 'include_vars' "$D/tasks/main.yml" || { echo "tasks/main.yml : il manque la tâche include_vars."; exit 1; }
-grep -q "os_family" "$D/tasks/main.yml" || { echo "tasks/main.yml : include_vars doit charger le fichier de ansible_facts['os_family']."; exit 1; }
-grep -q 'ansible.builtin.package' "$D/tasks/main.yml" || { echo "tasks/main.yml : installez avec ansible.builtin.package."; exit 1; }
 grep -q 'ansible.builtin.apt' "$D/tasks/main.yml" && { echo "tasks/main.yml : il reste une tâche apt, propre à Debian."; exit 1; }
 grep -Eq 'apache2|www-data|/etc/apache2' "$D/tasks/main.yml" "$D/handlers/main.yml" && { echo "tasks ou handlers : il reste un nom propre à Debian (apache2, www-data, /etc/apache2)."; exit 1; }
+grep -q 'htpasswd_path' "$D/defaults/main.yml" && { echo "defaults/main.yml : htpasswd_path vit maintenant dans vars/."; exit 1; }
 grep -q 'AuthUserFile {{ htpasswd_path }}' "$D/templates/site.conf.j2" || { echo "site.conf.j2 : AuthUserFile doit valoir {{ htpasswd_path }}."; exit 1; }
 echo "Le rôle apache ne dépend plus de Debian."
 ```

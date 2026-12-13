@@ -3,13 +3,13 @@ title: "01 - Préparer le poste pour AWS"
 description: "Installer boto3 dans le Python d'Ansible et la collection amazon.aws, vérifier l'accès AWS, créer le dossier du projet à partir des rôles du lab précédent, et générer une clé SSH."
 ---
 
-Ansible parle à AWS par son API, depuis votre poste, avec la bibliothèque Python **boto3**. Cette étape installe ce qu'il faut, vérifie l'accès, et prépare le projet. Ses deux premières sections sont des **objectifs** ; les deux suivantes, des **supports**.
+Ansible parle à AWS par son API, depuis votre poste. Cette étape installe ce qu'il faut, vérifie l'accès, et prépare le projet. Ses deux premières sections sont des **objectifs**, la seconde avec une expérience ; les deux suivantes, des **supports**.
 
 ## 01.1 - Installer boto3 et la collection amazon.aws
 
 <!-- goal: install -->
 
-Les modules AWS tournent **sur votre poste** (la cible est l'API d'AWS, pas une machine) et importent boto3 : il doit être installé dans le Python qui fait tourner Ansible. `ansible --version` dit lequel, à la ligne `python version`. Selon la façon dont vous avez installé Ansible :
+**boto3** est le SDK d'AWS pour Python : la bibliothèque qui appelle l'API d'AWS (créer une machine, lister des images, ouvrir un pare-feu). Il s'appuie sur **botocore**, qui signe les requêtes avec vos identifiants. Les modules de la collection `amazon.aws` sont écrits en Python et importent boto3 ; ils tournent **sur votre poste**, puisque leur cible est l'API d'AWS et pas une machine. boto3 doit donc être installé dans le Python qui fait tourner Ansible. `ansible --version` dit lequel, à la ligne `python version`. Selon la façon dont vous avez installé Ansible :
 
 | Installation | Commande |
 |---|---|
@@ -29,7 +29,7 @@ Installez ensuite la collection qui contient les modules et l'inventaire AWS :
 ansible-galaxy collection install amazon.aws
 ```
 
-📖 [La collection amazon.aws : prérequis](https://docs.ansible.com/ansible/latest/collections/amazon/aws/docsite/guide_aws.html) · [pipx inject](https://pipx.pypa.io/stable/docs/#pipx-inject)
+📖 [boto3](https://boto3.amazonaws.com/v1/documentation/api/latest/index.html) · [La collection amazon.aws : prérequis](https://docs.ansible.com/ansible/latest/collections/amazon/aws/docsite/guide_aws.html) · [pipx inject](https://pipx.pypa.io/stable/docs/#pipx-inject)
 
 ## 01.2 - Vérifier l'accès AWS
 
@@ -59,6 +59,26 @@ localhost | SUCCESS => {
 ```verify
 ansible localhost -m amazon.aws.aws_caller_info 2>/dev/null | grep -q '"account"' || { echo "Ansible ne joint pas AWS : lancez ansible localhost -m amazon.aws.aws_caller_info et lisez l'erreur (boto3, identifiants)."; exit 1; }
 echo "Ansible joint AWS avec vos identifiants."
+```
+
+🧪 Un profil, dans `~/.aws/credentials`, est un jeu d'identifiants nommé ; la variable `AWS_PROFILE` choisit lequel utiliser. Prédisez ce que répond la même commande avec un profil qui n'existe pas, puis lancez-la :
+
+```exec
+AWS_PROFILE=inexistant ansible localhost -m amazon.aws.aws_caller_info
+```
+
+```quiz
+title: "Qu'avez-vous observé ?"
+tracksProgress: true
+showNotice: false
+questions:
+  - prompt: "Qui a refusé la commande avec AWS_PROFILE=inexistant ?"
+    answers:
+      - "boto3, sur votre poste, avant tout appel à AWS : le profil n'est pas dans ~/.aws/credentials"
+      - "AWS, qui ne connaît pas l'utilisateur inexistant"
+      - "Ansible, qui ne connaît pas l'hôte localhost"
+    correct: 1
+    explanation: "Le message parle du profil (could not be found) : boto3 cherche les identifiants avant d'appeler l'API, et s'arrête là. Une clé supprimée chez AWS donnerait au contraire une réponse d'AWS, InvalidClientTokenId."
 ```
 
 ## 01.3 - Créer le projet à partir des rôles du lab précédent

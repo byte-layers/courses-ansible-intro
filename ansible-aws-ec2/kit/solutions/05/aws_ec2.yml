@@ -3,6 +3,7 @@ regions:
   - eu-west-3
 filters:
   tag:Role: web
+  tag:Owner: "alice"
   instance-state-name: running
 hostnames:
   - ip-address

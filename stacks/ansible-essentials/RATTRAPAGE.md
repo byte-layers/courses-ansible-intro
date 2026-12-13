@@ -81,3 +81,20 @@ cd ~/byte-layers/ansible/web && ansible-galaxy collection install -r requirement
 `curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:28081` répond `401` : la page demande le compte `admin`,
 mot de passe `S3cr3t-Pwd`. Revenez au lab, étape 01.
 
+## Lab 5
+
+Pour [Créer et configurer une machine EC2 avec Ansible](https://byte-layers.com/fr/labs/ansible-aws-ec2), sans le lab 4.
+Le lab 5 n'a pas besoin du conteneur : il reprend seulement les rôles et les variables. Copiez la solution du lab 4 :
+
+```bash
+T=$(mktemp -d) && git clone -q --depth 1 https://github.com/byte-layers/courses-ansible-intro "$T" && rm -rf ~/byte-layers/ansible/web && mkdir -p ~/byte-layers/ansible/web && cp -R "$T/ansible-roles/kit/solutions/06/." ~/byte-layers/ansible/web/ && rm -rf "$T"
+```
+
+Écrivez la passphrase du lab 3 :
+
+```bash
+cd ~/byte-layers/ansible/web && printf '%s\n' 'une-passphrase-de-lab' > .vault-pass && chmod 600 .vault-pass
+```
+
+Le dossier contient les rôles `bootstrap_python` et `apache`, `group_vars/web.yml` et `requirements.yml`. Revenez au
+lab, étape 01.
