@@ -15,7 +15,7 @@ options:
   autoCompleteOnNext: unverifiable
 contract:
   goal: "Créer une machine EC2 avec Ansible, la retrouver par un inventaire dynamique, la configurer en SSH avec le rôle apache rendu multi-distribution, puis la détruire par un playbook inverse."
-  goal_verbs: [install, configure, run, connect, observe]
+  goal_verbs: [install, configure, run, connect, observe, deploy]
   level: intermediate
   profile: [learner, professional]
   knows: ["un compte AWS et une clé d'accès dans un profil (terraform-aws-ec2 ou équivalent)", "SSH : clé, connexion", "les rôles Ansible (ansible-roles)"]

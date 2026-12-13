@@ -2,6 +2,12 @@
 
 Un tag = une version publiée sur byte-layers.com.
 
+## 2026-12-13 — `ansible-aws-ec2` v2 : verbe `deploy` au contrat
+
+- `deploy` ajouté aux `goal_verbs` (décision de Boris : créer une machine sur AWS et y livrer Apache n'avaient pas de verbe).
+- Marqueurs `goal` : 02.3 (création), 05.2 (configuration et page servie), 06.1 (deux serveurs). La destruction (07.2) reste `run, observe` : `deploy` veut dire livrer, pas retirer.
+- Forme seule (contrat et marqueurs, rien de visible pour l'apprenant) : `layers-check --strict`, relecture des parties modifiées par un agent neuf, pas de rejeu.
+
 ## 2026-12-13 — `ansible-aws-ec2` v1 et stack « Introduction à Ansible » v2
 
 `ansible-aws-ec2` réécrit en `exercise: given` (contrat validé par Boris le 2026-12-13) : fichiers donnés, quatre

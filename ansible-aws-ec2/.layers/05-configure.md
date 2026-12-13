@@ -37,7 +37,7 @@ echo "site.yml est en place."
 
 ## 05.2 - Configurer la machine et tester la page
 
-<!-- goal: run, connect, observe -->
+<!-- goal: run, connect, observe, deploy -->
 
 Lancez le playbook, avec la passphrase du lab précédent : `group_vars/web.yml` contient toujours le mot de passe chiffré.
 
