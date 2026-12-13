@@ -1,0 +1,4 @@
+aws_region: eu-west-3
+learner: "alice"
+machine_name: "{{ learner }}-ansible-web"
+key_name: "{{ learner }}-ansible"

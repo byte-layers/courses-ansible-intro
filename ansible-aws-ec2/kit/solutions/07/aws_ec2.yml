@@ -3,10 +3,11 @@ regions:
   - eu-west-3
 filters:
   tag:Role: web
+  tag:Owner: "alice"
   instance-state-name: running
 hostnames:
   - ip-address
 keyed_groups:
-  - key: tags.Role
+  - key: ec2_tags.Role
     prefix: ""
     separator: ""

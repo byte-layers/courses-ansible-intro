@@ -1,10 +1,21 @@
 - name: Charger les noms propres à la famille du système
   ansible.builtin.include_vars: "{{ ansible_facts['os_family'] }}.yml"
 
+- name: Mettre à jour la liste des paquets apt
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+  when: ansible_facts['os_family'] == 'Debian'
+
 - name: Installer les paquets
   ansible.builtin.package:
     name: "{{ apache_packages }}"
     state: present
+
+- name: Installer par pip ce que la distribution n'a pas en paquet
+  ansible.builtin.pip:
+    name: "{{ apache_pip_packages }}"
+  when: apache_pip_packages | length > 0
 
 - name: Créer le compte admin
   community.general.htpasswd:

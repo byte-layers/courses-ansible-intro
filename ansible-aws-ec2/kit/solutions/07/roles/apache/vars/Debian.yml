@@ -7,3 +7,4 @@ apache_site_path: /etc/apache2/sites-available/000-default.conf
 apache_group: www-data
 htpasswd_path: /etc/apache2/.htpasswd
 apache_configtest: apache2ctl configtest
+apache_pip_packages: []

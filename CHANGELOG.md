@@ -2,6 +2,19 @@
 
 Un tag = une version publiée sur byte-layers.com.
 
+## 2026-12-13 — `ansible-aws-ec2` v1 et stack « Introduction à Ansible » v2
+
+`ansible-aws-ec2` réécrit en `exercise: given` (contrat validé par Boris le 2026-12-13) : fichiers donnés, quatre
+blancs `____`, une 🧪 par partie, étape 06 « deux machines » sur une consigne seule ; étape Terraform retirée (renvoi au
+lab Terraform). Refonte : relecture notée double (grille v9, 84,2 et 91,2), corrections appliquées, rejeu entier sur
+AWS à la suite des labs 1-4 (utilisateur jetable de 4.aws-intro, détruit après), 0 échec, registre complet ; rôle
+refait rejoué aussi sur un conteneur `debian:12` neuf. Défauts réels trouvés au rejeu et corrigés : `connection: local`
+et `ansible_python_interpreter` pour `-i localhost,`, `~/.ssh` absent, `ec2_tags` (amazon.aws ≥ 11.2), pas de paquet
+`python3-passlib` sur Amazon Linux 2023 (pip), cache apt pour Debian, `network` déprécié (`network_interfaces`).
+
+Stack v2 : le lab revient dans la couche 5, « Dans le cloud » ; tag `aws` et prérequis AWS remis ; rattrapage « Lab 5 »
+vérifié (la passphrase déchiffre la solution publiée du lab 4).
+
 ## 2026-12-09 — stack « Introduction à Ansible », v1
 
 `stacks/ansible-essentials` publiée sous le titre « Introduction à Ansible » (demande de Boris) : les quatre bits et
