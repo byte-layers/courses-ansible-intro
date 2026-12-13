@@ -41,7 +41,7 @@ grep -Eq '^learner: *"?[a-z0-9][a-z0-9._-]*"?' "$F" || { echo "aws.yml : learner
 echo "Le projet porte votre nom."
 ```
 
-## 02.2 - Lire le playbook de création
+## 02.2 - Créer le playbook de création
 
 Le playbook tourne sur `localhost`, votre poste : chaque tâche appelle l'API d'AWS. Créez-le :
 
@@ -93,9 +93,9 @@ cd ~/byte-layers/ansible/ec2 && cat > provision.yml <<'EOF'
         image_id: "{{ (amis.images | sort(attribute='creation_date') | last).image_id }}"
         instance_type: t3.micro
         key_name: "{{ key_name }}"
-        security_group: "{{ machine_name }}"
-        network:
-          assign_public_ip: true
+        network_interfaces:
+          - assign_public_ip: true
+            groups: ["{{ machine_name }}"]
         exact_count: 1
         tags:
           Role: web
@@ -120,7 +120,7 @@ EOF
 | `ec2_key` | crée sur AWS une paire de clés à votre nom, à partir de votre clé publique ; le `lookup` lit le fichier **sur votre poste** |
 | `ec2_security_group` | crée le pare-feu ; `rules` n'ouvre SSH (22) et HTTP (80) qu'à votre IP, `/32` voulant dire « cette adresse seule » ; `trim` retire le retour à la ligne de la réponse |
 | `ec2_ami_info` | liste les images publiées par Amazon dont le nom correspond au motif ; le filtre `sort` puis `last` garde la plus récente |
-| `ec2_instance` | crée la machine, avec une IP publique (`assign_public_ip`), et attend qu'elle tourne (`wait`) |
+| `ec2_instance` | crée la machine, avec une interface réseau qui a une IP publique (`assign_public_ip`) et le pare-feu de la tâche précédente (`groups`), et attend qu'elle tourne (`wait`) |
 | `exact_count: 1` | veut **exactement une** machine de ce nom : Ansible en crée une s'il n'y en a pas, en détruit s'il y en a trop |
 | `tags` | les étiquettes de la machine : `Role` dira à l'inventaire que c'est un serveur web, `Owner` qu'elle est à vous |
 
@@ -184,7 +184,7 @@ answers:
   - "Elle trouve la machine existante et ne fait rien"
   - "Elle détruit la machine et en recrée une"
 correct: 2
-explanation: "Gardez votre réponse en tête, et vérifiez-la dans le récap."
+explanation: "ec2_instance cherche d'abord chez AWS les machines qui correspondent, puis compare leur nombre à exact_count. Le récap de la relance vous dira si votre prédiction était juste."
 ```
 
 Relancez le playbook, sans rien y changer :
@@ -200,17 +200,17 @@ showNotice: false
 questions:
   - prompt: "Le récap dit changed=0. Comment ec2_instance a-t-il su que la machine existait déjà ?"
     answers:
-      - "Il a cherché chez AWS les machines nommées comme machine_name, en a trouvé une, et exact_count: 1 était satisfait"
-      - "Il a lu un fichier de state laissé par le premier lancement"
+      - "Il a lu un fichier d'état laissé par le premier lancement"
       - "Il a reconnu l'IP de la machine dans ~/.ssh/known_hosts"
-    correct: 1
-    explanation: "Ansible n'a pas de state : il retrouve ce qu'il gère par ses étiquettes, ici le nom (l'étiquette Name). Renommez la machine dans la console, et il en créerait une autre."
+      - "Il a cherché chez AWS les machines nommées comme machine_name, sur la même image, en a trouvé une, et exact_count: 1 était satisfait"
+    correct: 3
+    explanation: "Ansible n'a pas de fichier d'état, le « state » de Terraform : il retrouve ce qu'il gère chez AWS, ici par l'étiquette Name et l'image. Renommez la machine dans la console, ou qu'AWS publie une nouvelle image Amazon Linux entre deux lancements, et il en créerait une autre."
   - prompt: "Quelqu'un ajoute à la main, dans la console, une règle au security group, puis vous relancez provision.yml. Que se passe-t-il ?"
     answers:
-      - "changed=1 : la règle ajoutée disparaît, sans rapport sur ce qui avait dérivé"
       - "changed=0 : Ansible ne touche pas à ce qu'il n'a pas créé"
+      - "changed=1 : la règle ajoutée disparaît, sans que rien ne signale la dérive"
       - "Le playbook s'arrête et affiche la différence"
-    correct: 1
+    correct: 2
     explanation: "ec2_security_group remplace les règles par celles du playbook (purge_rules, vrai par défaut). Terraform, lui, aurait montré la dérive dans son plan avant de rien toucher."
 ```
 

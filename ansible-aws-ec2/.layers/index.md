@@ -29,7 +29,7 @@ contract:
   validated_on: 2026-12-13
 ---
 
-Jusqu'ici, Ansible configurait un conteneur que Docker avait créé. Il sait aussi **créer** l'infrastructure : une machine, son pare-feu, sa clé SSH, chez un fournisseur de cloud. Ce lab le fait sur AWS, avec une machine **EC2** de l'offre gratuite à Paris, puis la configure avec le rôle `apache` du lab [Structurer un projet Ansible en rôles](https://byte-layers.com/fr/labs/ansible-roles), cette fois en **SSH** et sur **Amazon Linux**. Le même rôle sert un conteneur Debian et une machine cloud : seule la connexion change.
+Ansible configure d'habitude des machines qui existent déjà, comme le conteneur Debian du lab [Structurer un projet Ansible en rôles](https://byte-layers.com/fr/labs/ansible-roles). Il sait aussi **créer** l'infrastructure : une machine, son pare-feu, sa clé SSH, chez un fournisseur de cloud. Ce lab le fait sur AWS, avec une machine **EC2** de l'offre gratuite à Paris, puis la configure avec le rôle `apache` de ce lab, cette fois en **SSH** et sur **Amazon Linux**. Le même rôle, rendu multi-distribution, sert le conteneur Debian et la machine cloud. En équipe, c'est souvent Terraform qui crée les machines ; Ansible seul suffit quand on veut un seul outil pour créer et configurer quelques machines, comme ici.
 
 ```mermaid
 flowchart LR
@@ -43,7 +43,7 @@ flowchart LR
 | 01 | Préparer le poste : boto3, la collection AWS, le projet, une clé SSH | une expérience 🧪 |
 | 02 | Créer la clé, le pare-feu et la machine avec Ansible | une expérience 🧪 |
 | 03 | Retrouver la machine par un inventaire dynamique | une expérience 🧪 |
-| 04 | Rendre le rôle `apache` multi-distribution | le seul fichier repris à modifier |
+| 04 | Rendre le rôle `apache` multi-distribution | la seule partie reprise à modifier |
 | 05 | Configurer la machine en SSH, tester la page | deux expériences 🧪 |
 | 06 | À vous : passer à deux machines | une consigne seule, moins guidée |
 | 07 | Tout détruire par un playbook inverse | une expérience 🧪 |

@@ -73,9 +73,9 @@ Dans `provision.yml`, la tâche « Créer la machine » demande deux machines : 
         image_id: "{{ (amis.images | sort(attribute='creation_date') | last).image_id }}"
         instance_type: t3.micro
         key_name: "{{ key_name }}"
-        security_group: "{{ machine_name }}"
-        network:
-          assign_public_ip: true
+        network_interfaces:
+          - assign_public_ip: true
+            groups: ["{{ machine_name }}"]
         exact_count: 2
         tags:
           Role: web
@@ -113,4 +113,4 @@ done
 echo "Deux machines, configurées par le même playbook, servent chacune la page."
 ```
 
-⚖️ Le passage de une à deux machines n'a demandé ni nouvel inventaire ni nouvelle configuration : l'étiquette fait entrer la machine dans le groupe, le groupe lui donne son rôle. À l'inverse, revenir à `exact_count: 1` **détruit** une des deux machines, sans dire laquelle avant de le faire : l'état voulu s'applique dans les deux sens.
+⚖️ Le passage de une à deux machines n'a demandé ni nouvel inventaire ni nouvelle configuration : l'étiquette fait entrer la machine dans le groupe, le groupe lui donne son rôle. À l'inverse, revenir à une seule machine en **détruit** une des deux, sans dire laquelle avant de le faire : l'état voulu s'applique dans les deux sens.

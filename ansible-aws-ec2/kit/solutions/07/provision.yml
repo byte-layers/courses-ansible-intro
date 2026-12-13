@@ -44,9 +44,9 @@
         image_id: "{{ (amis.images | sort(attribute='creation_date') | last).image_id }}"
         instance_type: t3.micro
         key_name: "{{ key_name }}"
-        security_group: "{{ machine_name }}"
-        network:
-          assign_public_ip: true
+        network_interfaces:
+          - assign_public_ip: true
+            groups: ["{{ machine_name }}"]
         exact_count: 2
         tags:
           Role: web

@@ -5,7 +5,7 @@ description: "Lancer site.yml, qui applique les rôles bootstrap_python et apach
 
 La machine existe, Ansible la trouve et la joint. Il reste à lui appliquer les rôles, comme au conteneur, avec une différence : en SSH, on est `ec2-user`, pas `root`.
 
-## 05.1 - Lire le playbook de configuration
+## 05.1 - Créer le playbook de configuration
 
 Avec Docker, Ansible entrait dans le conteneur en `root`. Sur la machine EC2, il se connecte en `ec2-user`, qui ne peut pas installer de paquet. **`become: true`** fait passer les tâches en `root` par `sudo`, qu'Amazon Linux autorise sans mot de passe à `ec2-user`. Ce sont les deux plays du lab précédent, avec `become` :
 
@@ -45,9 +45,9 @@ Lancez le playbook, avec la passphrase du lab précédent : `group_vars/web.yml`
 cd ~/byte-layers/ansible/ec2 && ansible-playbook site.yml --vault-password-file .vault-pass
 ```
 
-Lisez la première tâche du second play : `include_vars` charge `RedHat.yml`. Puis `package` installe `httpd` et `pip` par `dnf`, et `pip` installe `passlib`. Amazon Linux a déjà Python : le rôle `bootstrap_python` n'a rien à faire. Le récap compte une poignée de `changed` et aucun échec.
+Lisez la première tâche du second play : `include_vars` charge `RedHat.yml`. Puis `package` installe `httpd` et `pip` par `dnf`, et `pip` installe `passlib`. Amazon Linux a déjà Python : le rôle `bootstrap_python` n'a rien à faire. Le récap compte sept `changed` et aucun échec.
 
-Demandez la page, sans puis avec le compte. L'adresse de la machine est le nom de l'hôte dans l'inventaire ; `ansible-inventory` la donne :
+Demandez la page, sans puis avec le compte `admin` du lab précédent, dont `group_vars/web.yml` garde le mot de passe d'exemple chiffré, `S3cr3t-Pwd`. L'adresse de la machine est le nom de l'hôte dans l'inventaire ; `ansible-inventory` la donne :
 
 ```exec
 cd ~/byte-layers/ansible/ec2 && IP=$(ansible-inventory --list | python3 -c 'import json,sys; print(json.load(sys.stdin)["web"]["hosts"][0])') && curl -s -o /dev/null -w '%{http_code}\n' http://$IP && curl -u admin:S3cr3t-Pwd http://$IP
@@ -109,10 +109,10 @@ showNotice: false
 questions:
   - prompt: "Pourquoi le lancement sans -b échoue-t-il ?"
     answers:
-      - "Le module tourne en ec2-user, qui n'a pas le droit d'écrire dans la base de dnf : installer demande root"
       - "ec2-user ne peut pas se connecter en SSH sans -b"
+      - "Le module tourne en ec2-user, qui n'a pas le droit d'écrire dans la base de dnf : installer demande root"
       - "Le paquet tree n'existe pas sur Amazon Linux"
-    correct: 1
+    correct: 2
     explanation: "La connexion marche (ec2-user), c'est dnf qui refuse : attempt to write a readonly database. Avec -b, Ansible passe par sudo : CHANGED, puis SUCCESS au second lancement, tree étant déjà là."
 ```
 
@@ -133,10 +133,10 @@ showNotice: false
 questions:
   - prompt: "Quelle tâche est la seule à changer ?"
     answers:
-      - "Générer la page d'accueil : le titre n'est utilisé que dans index.html.j2"
       - "Installer les paquets"
       - "Toutes, puisque la variable a changé"
-    correct: 1
+      - "Générer la page d'accueil : le titre n'est utilisé que dans index.html.j2"
+    correct: 3
     explanation: "Chaque tâche compare l'état voulu à l'état réel : seul le fichier qui contient le titre diffère. Le site Apache ne change pas, donc le handler ne se déclenche pas."
 ```
 

@@ -76,10 +76,10 @@ showNotice: false
 questions:
   - prompt: "Qui a refusé la commande avec AWS_PROFILE=inexistant ?"
     answers:
-      - "boto3, sur votre poste, avant tout appel à AWS : le profil n'est pas dans ~/.aws/credentials"
       - "AWS, qui ne connaît pas l'utilisateur inexistant"
+      - "boto3, sur votre poste, avant tout appel à AWS : le profil n'est pas dans ~/.aws/credentials"
       - "Ansible, qui ne connaît pas l'hôte localhost"
-    correct: 1
+    correct: 2
     explanation: "Le message parle du profil (could not be found) : boto3 cherche les identifiants avant d'appeler l'API, et s'arrête là. Une clé supprimée chez AWS donnerait au contraire une réponse d'AWS, InvalidClientTokenId."
 ```
 

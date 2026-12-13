@@ -3,9 +3,9 @@ title: "07 - Tout détruire par un playbook inverse"
 description: "Lancer teardown.yml, qui supprime les machines, le security group et la paire de clés avec state: absent, dans l'ordre inverse de la création, le relancer pour voir l'état « rien » atteint, et vérifier qu'il ne reste rien."
 ---
 
-Ansible n'a pas de `destroy` : il n'a pas de state, donc pas de liste de ce qu'il a créé. On écrit l'état voulu inverse, `state: absent`, ressource par ressource.
+Ansible n'a pas de `destroy` : il n'a pas de fichier d'état, donc pas de liste de ce qu'il a créé. On écrit l'état voulu inverse, `state: absent`, ressource par ressource.
 
-## 07.1 - Lire le playbook de destruction
+## 07.1 - Créer le playbook de destruction
 
 L'ordre compte, à l'envers de la création : AWS refuse de supprimer un security group tant qu'une machine l'utilise. Créez le playbook :
 
@@ -85,10 +85,10 @@ showNotice: false
 questions:
   - prompt: "Le second lancement dit changed=0, sans erreur. Pourquoi ?"
     answers:
-      - "L'état voulu, « rien », est déjà atteint : il n'y a rien à supprimer"
       - "Ansible se souvient d'avoir déjà détruit ces ressources"
+      - "L'état voulu, « rien », est déjà atteint : il n'y a rien à supprimer"
       - "AWS a refusé la suppression"
-    correct: 1
+    correct: 2
     explanation: "state: absent est un état comme un autre, et il est idempotent. Ansible n'a pas de state, donc pas de destroy : seul ce qui est écrit dans teardown.yml part. Une ressource créée sous un autre nom resterait."
 ```
 
@@ -112,12 +112,12 @@ Si vous ne refaites pas le lab, supprimez la clé SSH locale :
 rm ~/.ssh/byte-layers-ansible ~/.ssh/byte-layers-ansible.pub
 ```
 
-Le dossier `~/byte-layers/ansible/ec2` peut rester : relancer `provision.yml` puis `site.yml` recrée les mêmes machines, configurées, en quelques minutes.
+Le dossier `~/byte-layers/ansible/ec2` peut rester : recréer la clé (01.4), puis relancer `provision.yml` et `site.yml`, redonne les mêmes machines, configurées, en quelques minutes.
 
 ## Récap
 
 - La collection **`amazon.aws`** pilote l'API d'AWS depuis `localhost` ; ses modules ont besoin de **boto3** dans le Python d'Ansible.
-- `ec2_key`, `ec2_security_group` et `ec2_instance` décrivent un état voulu ; **`exact_count`** et les **étiquettes** rendent la création idempotente, sans state, et passer à deux machines ne change qu'une valeur.
+- `ec2_key`, `ec2_security_group` et `ec2_instance` décrivent un état voulu ; **`exact_count`** et les **étiquettes** rendent la création idempotente, sans fichier d'état, et passer à deux machines ne change qu'une valeur.
 - L'inventaire dynamique **`aws_ec2.yml`** demande à AWS les machines à chaque lancement ; **`keyed_groups`** fait des groupes à partir des étiquettes, quel que soit l'outil qui a créé la machine.
 - En SSH, **`remote_user`**, **`private_key_file`** et **`become`** remplacent la connexion Docker en root.
 - **`include_vars`** sur `os_family` et le module **`package`** rendent un rôle multi-distribution.

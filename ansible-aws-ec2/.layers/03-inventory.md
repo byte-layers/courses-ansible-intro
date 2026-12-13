@@ -126,17 +126,17 @@ showNotice: false
 questions:
   - prompt: "Comment s'appelle maintenant le groupe de la machine ?"
     answers:
-      - "role_web"
       - "web"
       - "Role=web"
-    correct: 1
+      - "role_web"
+    correct: 3
     explanation: "keyed_groups assemble prefix, separator et la valeur de l'étiquette : role, _, web."
   - prompt: "Avec ce nom de groupe, que deviendrait le mot de passe de group_vars/web.yml au prochain lancement de site.yml ?"
     answers:
-      - "Il ne serait plus chargé : group_vars/web.yml ne vaut que pour un groupe nommé web"
       - "Il serait chargé quand même, Ansible devine le groupe"
+      - "Il ne serait plus chargé : group_vars/web.yml ne vaut que pour un groupe nommé web"
       - "Il serait chargé, mais en clair"
-    correct: 1
+    correct: 2
     explanation: "Les fichiers de group_vars sont rattachés par le nom du groupe. C'est pour ça que le préfixe est vide : le groupe garde le nom de l'étiquette, web, celui des labs précédents."
 ```
 

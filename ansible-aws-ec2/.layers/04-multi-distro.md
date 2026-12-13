@@ -3,7 +3,7 @@ title: "04 - Rendre le rôle apache multi-distribution"
 description: "Ranger les noms propres à chaque famille de système (paquets, service, chemins, groupe) dans vars/Debian.yml et vars/RedHat.yml, trouver ceux d'Amazon Linux dans la documentation d'AWS, puis les charger avec include_vars selon le fact os_family."
 ---
 
-Le rôle `apache` a été écrit pour Debian : `apt`, le paquet `apache2`, le dossier `/etc/apache2`. Amazon Linux est de la famille **RedHat** : `dnf`, d'autres noms de paquet, de service et de dossier. On ne réécrit pas le rôle : on sort ces noms dans un fichier de variables par famille, chargé selon les facts. Le rôle est le seul fichier repris du lab précédent qui change.
+Le rôle `apache` a été écrit pour Debian : `apt`, le paquet `apache2`, le dossier `/etc/apache2`. Amazon Linux est de la famille **RedHat** : `dnf`, d'autres noms de paquet, de service et de dossier. On ne réécrit pas le rôle : on sort ces noms dans un fichier de variables par famille, chargé selon les facts. Le rôle `apache` est la seule partie reprise du lab précédent qui change.
 
 ## 04.1 - Demander sa famille à la machine
 
@@ -24,10 +24,10 @@ showNotice: false
 questions:
   - prompt: "Que répond la machine pour ansible_os_family ?"
     answers:
-      - "RedHat"
       - "Amazon"
       - "Debian"
-    correct: 1
+      - "RedHat"
+    correct: 3
     explanation: "La distribution est Amazon (ansible_distribution), mais la famille est RedHat : mêmes outils (dnf, rpm) et mêmes noms de paquets que Fedora et RHEL. C'est la famille qui choisira le fichier de variables."
 ```
 
@@ -35,7 +35,7 @@ questions:
 
 <!-- goal: configure -->
 
-Le rôle a besoin de sept valeurs qui changent d'une famille à l'autre. Ceux de Debian sont ceux du lab précédent :
+Le rôle a besoin de sept valeurs qui changent d'une famille à l'autre. Celles de Debian sont celles du lab précédent :
 
 ```exec
 cd ~/byte-layers/ansible/ec2 && mkdir -p roles/apache/vars && cat > roles/apache/vars/Debian.yml <<'EOF'
@@ -113,12 +113,18 @@ echo "Les variables des deux familles sont écrites."
 
 <!-- goal: configure -->
 
-Les tâches du rôle changent en quatre points : elles chargent le bon fichier en premier, avec `include_vars` et le fact `os_family` ; elles installent par `ansible.builtin.package`, qui choisit `apt` ou `dnf` tout seul ; une tâche `pip` installe `apache_pip_packages`, seulement si la liste n'est pas vide (`when`) ; et chaque nom écrit en dur devient sa variable. Remplacez les tâches :
+Les tâches du rôle changent en quatre points : elles chargent le bon fichier en premier, avec `include_vars` et le fact `os_family` ; elles installent par `ansible.builtin.package`, qui choisit `apt` ou `dnf` tout seul, après une mise à jour de la liste apt réservée à Debian (`when`, `dnf` n'en a pas besoin) ; une tâche `pip` installe `apache_pip_packages`, seulement si la liste n'est pas vide ; et chaque nom écrit en dur devient sa variable. Remplacez les tâches :
 
 ```exec
 cd ~/byte-layers/ansible/ec2 && cat > roles/apache/tasks/main.yml <<'EOF'
 - name: Charger les noms propres à la famille du système
   ansible.builtin.include_vars: "{{ ansible_facts['os_family'] }}.yml"
+
+- name: Mettre à jour la liste des paquets apt
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+  when: ansible_facts['os_family'] == 'Debian'
 
 - name: Installer les paquets
   ansible.builtin.package:
@@ -206,12 +212,12 @@ Le template du site, lui, ne change pas : il utilise déjà `htpasswd_path` depu
 
 📖 [Le module include_vars](https://docs.ansible.com/ansible/latest/collections/ansible/builtin/include_vars_module.html) · [Le module package](https://docs.ansible.com/ansible/latest/collections/ansible/builtin/package_module.html) · [Le module pip](https://docs.ansible.com/ansible/latest/collections/ansible/builtin/pip_module.html)
 
-⚖️ Les variables de `vars/` passent avant celles de `group_vars` : un projet ne peut plus changer la liste des paquets. C'est voulu pour des noms qui décrivent le système ; pour laisser le projet ajouter des paquets, on combinerait deux listes, `apache_packages + web_packages`, la seconde dans `defaults/`.
+⚖️ Les variables de `vars/` passent avant celles de `group_vars` : un projet ne peut plus changer la liste des paquets. `web_packages`, dans `group_vars/web.yml`, ne sert donc plus ; il peut rester. C'est voulu pour des noms qui décrivent le système ; pour laisser le projet ajouter des paquets, on combinerait deux listes, `apache_packages + web_packages`, la seconde dans `defaults/`.
 
 ```verify
 D=~/byte-layers/ansible/ec2/roles/apache
 grep -q 'include_vars' "$D/tasks/main.yml" || { echo "tasks/main.yml : il manque la tâche include_vars."; exit 1; }
-grep -q 'ansible.builtin.apt' "$D/tasks/main.yml" && { echo "tasks/main.yml : il reste une tâche apt, propre à Debian."; exit 1; }
+grep -A3 'ansible.builtin.apt:' "$D/tasks/main.yml" | grep -q 'name:' && { echo "tasks/main.yml : une tâche apt installe encore des paquets ; c'est le rôle de package."; exit 1; }
 grep -Eq 'apache2|www-data|/etc/apache2' "$D/tasks/main.yml" "$D/handlers/main.yml" && { echo "tasks ou handlers : il reste un nom propre à Debian (apache2, www-data, /etc/apache2)."; exit 1; }
 grep -q 'htpasswd_path' "$D/defaults/main.yml" && { echo "defaults/main.yml : htpasswd_path vit maintenant dans vars/."; exit 1; }
 grep -q 'AuthUserFile {{ htpasswd_path }}' "$D/templates/site.conf.j2" || { echo "site.conf.j2 : AuthUserFile doit valoir {{ htpasswd_path }}."; exit 1; }
