@@ -1,6 +1,6 @@
 ---
 title: "Créer et configurer une machine EC2 avec Ansible"
-description: "Lab Ansible sur AWS : créer une machine EC2 gratuite à Paris avec la collection amazon.aws, la retrouver par un inventaire dynamique, la configurer en SSH avec le rôle apache rendu multi-distribution, la détruire par un playbook inverse, et, en option, comparer avec la même machine créée par Terraform."
+description: "Lab Ansible sur AWS : créer une machine EC2 gratuite à Paris avec la collection amazon.aws, la retrouver par un inventaire dynamique, la configurer en SSH avec le rôle apache rendu multi-distribution, puis la détruire par un playbook inverse."
 tags:
   - lab
   - ansible
@@ -14,18 +14,19 @@ options:
   allowManualProgress: false
   autoCompleteOnNext: unverifiable
 contract:
-  goal: "Créer une machine EC2 avec Ansible, la retrouver par un inventaire dynamique, la configurer en SSH avec le rôle apache rendu multi-distribution, la détruire par un playbook inverse, et, en option, comparer avec la même machine créée par Terraform."
+  goal: "Créer une machine EC2 avec Ansible, la retrouver par un inventaire dynamique, la configurer en SSH avec le rôle apache rendu multi-distribution, puis la détruire par un playbook inverse."
   goal_verbs: [install, configure, run, connect, observe]
   level: intermediate
   profile: [learner, professional]
   knows: ["un compte AWS et une clé d'accès dans un profil (terraform-aws-ec2 ou équivalent)", "SSH : clé, connexion", "les rôles Ansible (ansible-roles)"]
-  subject: [amazon.aws, boto3, ec2_key, ec2_security_group, ec2_instance, exact_count, tags, "hosts: localhost", inventaire dynamique, aws_ec2, keyed_groups, "ansible-inventory --graph", ansible_user, ec2-user, become, dnf, package, include_vars, "state: absent"]
+  subject: [amazon.aws, boto3, ec2_key, ec2_security_group, ec2_instance, exact_count, tags, Owner, "hosts: localhost", inventaire dynamique, aws_ec2, keyed_groups, "ansible-inventory --graph", ansible_user, ec2-user, become, dnf, package, include_vars, "state: absent"]
   scaffold: kit
-  scaffold_reason: "Le rôle apache du lab 4 est repris tel quel puis rendu multi-distribution ; tout ce qui touche AWS s'écrit dans le lab."
-  exercise: write
+  scaffold_reason: "Le rôle apache du lab 4 est repris, puis rendu multi-distribution ; les fichiers AWS sont donnés, à lancer et à faire varier."
+  exercise: given
+  exercise_reason: "Le sujet est le chemin API → inventaire → SSH, pas la syntaxe des modules AWS : le code donné laisse le temps de prédire, lancer et observer ; quatre blancs portent sur ce qui change d'un apprenant ou d'un système à l'autre (le nom de l'apprenant, le paquet et le groupe d'Apache sous RedHat), et une partie finale moins guidée fait passer à deux machines."
   delivery: platform
   validated_by: boris
-  validated_on: 2026-12-09
+  validated_on: 2026-12-13
 ---
 
 Jusqu'ici, Ansible configurait un conteneur que Docker avait créé. Il sait aussi **créer** l'infrastructure : une machine, son pare-feu, sa clé SSH, chez un fournisseur de cloud. Ce lab le fait sur AWS, avec une machine **EC2** de l'offre gratuite à Paris, puis la configure avec le rôle `apache` du lab [Structurer un projet Ansible en rôles](https://byte-layers.com/fr/labs/ansible-roles), cette fois en **SSH** et sur **Amazon Linux**. Le même rôle sert un conteneur Debian et une machine cloud : seule la connexion change. Ce que Terraform ferait autrement est expliqué dans le bit [Terraform et Ansible, face à face](https://byte-layers.com/fr/bits/terraform-vs-ansible).
