@@ -137,7 +137,7 @@ echo "provision.yml est en place."
 
 ## 02.3 - Lancer la création
 
-<!-- goal: run, observe -->
+<!-- goal: run, observe, deploy -->
 
 L'inventaire de `ansible.cfg`, `aws_ec2.yml`, n'existe pas encore : `-i localhost,` donne à Ansible un inventaire d'un seul hôte, votre poste (la virgule finale dit « une liste », pas un fichier).
 

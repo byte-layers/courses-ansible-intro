@@ -7,7 +7,7 @@ Les étapes précédentes ont tout montré : créer, retrouver, configurer. Ici,
 
 ## 06.1 - Passer à deux serveurs web
 
-<!-- goal: configure, run, observe -->
+<!-- goal: configure, run, observe, deploy -->
 
 🎯 **Consigne** : faites tourner **deux** machines web au lieu d'une, configurées toutes les deux, chacune servant la page protégée.
 
