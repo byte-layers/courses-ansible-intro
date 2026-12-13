@@ -1,6 +1,6 @@
 title: "Introduction à Ansible"
 description: "Configurer des serveurs avec Ansible, sans agent : un premier playbook idempotent sur un conteneur, des variables et des templates, un secret chiffré avec Ansible Vault, des rôles réutilisables, ce qui sépare Ansible de Terraform, puis une machine EC2 créée, configurée et détruite sur AWS."
-level: intermediate
+level: beginner
 tags: [ansible, configuration-management, docker, aws]
 prerequisites: "Savoir utiliser la ligne de commande, Git et SSH, connaître les bases de Docker (images, conteneurs), et, pour le dernier lab, avoir un compte AWS avec une clé d'accès."
 layers:

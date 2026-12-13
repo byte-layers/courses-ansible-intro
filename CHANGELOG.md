@@ -2,6 +2,11 @@
 
 Un tag = une version publiée sur byte-layers.com.
 
+## 2026-12-13 — stack « Introduction à Ansible » v3 : niveau débutant
+
+- `level: beginner` au lieu de `intermediate` (décision de Boris) : la stack s'ouvre par des bits et des labs débutants ; les contenus gardent leur propre niveau (labs Vault, rôles et EC2 en intermédiaire).
+- Forme seule : `layers-check --strict`, pas de rejeu.
+
 ## 2026-12-13 — `ansible-aws-ec2` v2 : verbe `deploy` au contrat
 
 - `deploy` ajouté aux `goal_verbs` (décision de Boris : créer une machine sur AWS et y livrer Apache n'avaient pas de verbe).
