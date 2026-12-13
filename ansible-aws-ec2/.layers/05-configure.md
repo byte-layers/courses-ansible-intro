@@ -3,7 +3,7 @@ title: "05 - Configurer la machine en SSH"
 description: "Lancer site.yml, qui applique les rôles bootstrap_python et apache au groupe web avec become, tester la page protégée de la machine EC2, voir ce que become change, puis changer le titre du site par une variable de ligne de commande."
 ---
 
-La machine existe, Ansible la trouve et la joint. Il reste à lui appliquer les rôles, comme au conteneur, avec une différence : en SSH, on est `ec2-user`, pas `root`. Cette étape est un **objectif**, suivi de deux expériences.
+La machine existe, Ansible la trouve et la joint. Il reste à lui appliquer les rôles, comme au conteneur, avec une différence : en SSH, on est `ec2-user`, pas `root`.
 
 ## 05.1 - Lire le playbook de configuration
 
@@ -45,7 +45,7 @@ Lancez le playbook, avec la passphrase du lab précédent : `group_vars/web.yml`
 cd ~/byte-layers/ansible/ec2 && ansible-playbook site.yml --vault-password-file .vault-pass
 ```
 
-Lisez la première tâche du second play : `include_vars` charge `RedHat.yml`. Puis `package` installe `httpd` par `dnf`. Amazon Linux a déjà Python : le rôle `bootstrap_python` n'a rien à faire. Le récap compte une poignée de `changed` et aucun échec.
+Lisez la première tâche du second play : `include_vars` charge `RedHat.yml`. Puis `package` installe `httpd` et `pip` par `dnf`, et `pip` installe `passlib`. Amazon Linux a déjà Python : le rôle `bootstrap_python` n'a rien à faire. Le récap compte une poignée de `changed` et aucun échec.
 
 Demandez la page, sans puis avec le compte. L'adresse de la machine est le nom de l'hôte dans l'inventaire ; `ansible-inventory` la donne :
 
@@ -69,12 +69,12 @@ La page dit qui la sert, et sous quel système :
 401
 <meta charset="utf-8">
 <h1>Mon site</h1>
-<p>Servi par 15.237.xx.xx, sous Amazon 2023.x.</p>
+<p>Servi par 15.237.xx.xx, sous Amazon 2023.</p>
 ```
 
 Ouvrez aussi `http://<IP>` dans votre navigateur : il demande le compte, puis affiche la page.
 
-<!-- capture: le navigateur sur http://<IP de la machine EC2>, la page du site après connexion avec le compte admin -->
+![La page du site servie par la machine EC2 après connexion avec le compte admin : « Mon site », servi par son IP, sous Amazon 2023](assets/page-ec2.png)
 
 ```verify
 cd ~/byte-layers/ansible/ec2 2>/dev/null || exit 1
@@ -90,16 +90,16 @@ echo "La machine EC2 sert la page protégée."
 
 <!-- goal: run, observe -->
 
-🧪 La commande `ansible` lance un seul module, sans playbook ; `-b` y joue le rôle de `become`. Demandez à `dnf`, par le module `package`, d'installer `httpd`, d'abord **sans** `-b` :
+🧪 La commande `ansible` lance un seul module, sans playbook ; `-b` y joue le rôle de `become`. Demandez à `dnf`, par le module `package`, d'installer `tree`, une petite commande qui affiche un dossier en arbre, d'abord **sans** `-b` :
 
 ```exec
-cd ~/byte-layers/ansible/ec2 && ansible web -m ansible.builtin.package -a 'name=httpd state=present'
+cd ~/byte-layers/ansible/ec2 && ansible web -m ansible.builtin.package -a 'name=tree state=present'
 ```
 
-Relancez la même commande avec `-b`, qui fait passer le module par `sudo` :
+Relancez la même commande avec `-b`, qui fait passer le module par `sudo`, puis une seconde fois :
 
 ```exec
-cd ~/byte-layers/ansible/ec2 && ansible web -b -m ansible.builtin.package -a 'name=httpd state=present'
+cd ~/byte-layers/ansible/ec2 && ansible web -b -m ansible.builtin.package -a 'name=tree state=present' && ansible web -b -m ansible.builtin.package -a 'name=tree state=present'
 ```
 
 ```quiz
@@ -107,13 +107,13 @@ title: "Qu'avez-vous observé ?"
 tracksProgress: true
 showNotice: false
 questions:
-  - prompt: "Pourquoi le premier lancement échoue-t-il, alors que httpd est déjà installé ?"
+  - prompt: "Pourquoi le lancement sans -b échoue-t-il ?"
     answers:
-      - "dnf refuse de travailler pour un autre utilisateur que root, même pour constater qu'il n'y a rien à faire"
+      - "Le module tourne en ec2-user, qui n'a pas le droit d'écrire dans la base de dnf : installer demande root"
       - "ec2-user ne peut pas se connecter en SSH sans -b"
-      - "httpd n'est pas encore installé"
+      - "Le paquet tree n'existe pas sur Amazon Linux"
     correct: 1
-    explanation: "Le module se connecte bien en ec2-user, puis dnf refuse : il lui faut root. Avec -b, Ansible passe par sudo, et le module répond ok, sans changement : httpd est déjà là."
+    explanation: "La connexion marche (ec2-user), c'est dnf qui refuse : attempt to write a readonly database. Avec -b, Ansible passe par sudo : CHANGED, puis SUCCESS au second lancement, tree étant déjà là."
 ```
 
 ## 05.4 - Changer le titre sans toucher aux fichiers

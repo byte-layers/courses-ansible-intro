@@ -38,15 +38,15 @@ flowchart LR
     P -- "SSH ec2-user<br/>(site.yml)" --> M["Machine EC2<br/>Amazon Linux 2023 + Apache"]
 ```
 
-| Étape | Ce que vous faites | Rôle |
+| Étape | Ce que vous faites | En plus |
 |---|---|---|
-| 01 | Préparer le poste : boto3, la collection AWS, le projet, une clé SSH | objectif et une expérience |
-| 02 | Créer la clé, le pare-feu et la machine avec Ansible | objectif et une expérience |
-| 03 | Retrouver la machine par un inventaire dynamique | objectif et une expérience |
-| 04 | Rendre le rôle `apache` multi-distribution | objectif, le seul fichier à modifier |
-| 05 | Configurer la machine en SSH, tester la page | objectif et deux expériences |
-| 06 | À vous : passer à deux machines | objectif, moins guidé |
-| 07 | Tout détruire par un playbook inverse | objectif et une expérience |
+| 01 | Préparer le poste : boto3, la collection AWS, le projet, une clé SSH | une expérience 🧪 |
+| 02 | Créer la clé, le pare-feu et la machine avec Ansible | une expérience 🧪 |
+| 03 | Retrouver la machine par un inventaire dynamique | une expérience 🧪 |
+| 04 | Rendre le rôle `apache` multi-distribution | le seul fichier repris à modifier |
+| 05 | Configurer la machine en SSH, tester la page | deux expériences 🧪 |
+| 06 | À vous : passer à deux machines | une consigne seule, moins guidée |
+| 07 | Tout détruire par un playbook inverse | une expérience 🧪 |
 
 **Comment se passe le lab** : les fichiers sont **donnés**. Vous les créez en lançant la commande qui les écrit, puis vous les lancez, et chaque partie vous fait **prédire** un résultat, le **constater**, puis faire varier une valeur. Quatre valeurs sont à trouver, marquées `____` : votre nom (deux fois) et deux noms propres à Amazon Linux, au fichier de l'étape 04. L'étape 06 ne donne qu'une consigne : vous y faites seul ce que les étapes précédentes ont montré.
 

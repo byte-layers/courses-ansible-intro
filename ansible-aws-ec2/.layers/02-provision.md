@@ -3,7 +3,7 @@ title: "02 - Créer la machine avec Ansible"
 description: "Donner son nom au projet, lancer provision.yml qui crée sur AWS la paire de clés, le pare-feu et la machine, puis le relancer sans rien changer pour voir exact_count et les étiquettes rendre la création idempotente."
 ---
 
-Ansible crée la machine comme il installe un paquet : un playbook décrit l'état voulu, et les modules de `amazon.aws` le comparent à ce qui existe chez AWS. Sa première section est un **objectif** (votre nom), la deuxième un **support** (le playbook, donné), puis vous le lancez et le relancez.
+Ansible crée la machine comme il installe un paquet : un playbook décrit l'état voulu, et les modules de `amazon.aws` le comparent à ce qui existe chez AWS. Vous donnez votre nom au projet, lisez le playbook, puis le lancez et le relancez.
 
 ## 02.1 - Donner votre nom au projet
 
@@ -49,7 +49,10 @@ Le playbook tourne sur `localhost`, votre poste : chaque tâche appelle l'API d'
 cd ~/byte-layers/ansible/ec2 && cat > provision.yml <<'EOF'
 - name: Créer la machine web sur AWS
   hosts: localhost
+  connection: local
   gather_facts: false
+  vars:
+    ansible_python_interpreter: "{{ ansible_playbook_python }}"
   vars_files:
     - aws.yml
   tasks:
@@ -110,6 +113,8 @@ EOF
 
 | Tâche | Ce qu'elle fait |
 |---|---|
+| `connection: local` | exécute les tâches sur place, sans SSH : un `localhost` nommé dans l'inventaire, comme avec `-i localhost,`, serait sinon joint en SSH, comme n'importe quel hôte |
+| `ansible_python_interpreter` | fait tourner les modules avec le Python d'Ansible lui-même, `ansible_playbook_python`, celui où boto3 est installé ; sans lui, Ansible prendrait le premier `python3` venu sur votre poste |
 | `vars_files: [aws.yml]` | charge votre nom, la région et les noms qui en découlent |
 | `uri` sur `checkip.amazonaws.com` | demande votre IP publique à un service d'AWS ; `return_content` garde la réponse dans `my_ip.content` |
 | `ec2_key` | crée sur AWS une paire de clés à votre nom, à partir de votre clé publique ; le `lookup` lit le fichier **sur votre poste** |
@@ -157,8 +162,6 @@ localhost                  : ok=6    changed=3    unreachable=0    failed=0    s
 `changed=3` : la paire de clés, le pare-feu et la machine. Les trois autres tâches ne font que lire.
 
 `No default subnet for availability zone` : le réseau par défaut de votre compte n'a plus de sous-réseau. Recréez-en un depuis la console VPC (*Your VPCs*, puis *Actions*, *Create default subnet*), ou ajoutez `vpc_subnet_id:` avec l'identifiant d'un sous-réseau public à la tâche « Créer la machine ».
-
-<!-- capture: la console EC2, liste Instances, la machine <learner>-ansible-web en Running avec son IP publique -->
 
 ```verify
 cd ~/byte-layers/ansible/ec2 2>/dev/null || exit 1

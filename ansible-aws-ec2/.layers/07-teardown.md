@@ -3,7 +3,7 @@ title: "07 - Tout détruire par un playbook inverse"
 description: "Lancer teardown.yml, qui supprime les machines, le security group et la paire de clés avec state: absent, dans l'ordre inverse de la création, le relancer pour voir l'état « rien » atteint, et vérifier qu'il ne reste rien."
 ---
 
-Ansible n'a pas de `destroy` : il n'a pas de state, donc pas de liste de ce qu'il a créé. On écrit l'état voulu inverse, `state: absent`, ressource par ressource. Cette étape est un **objectif**, suivi d'une expérience.
+Ansible n'a pas de `destroy` : il n'a pas de state, donc pas de liste de ce qu'il a créé. On écrit l'état voulu inverse, `state: absent`, ressource par ressource.
 
 ## 07.1 - Lire le playbook de destruction
 
@@ -13,7 +13,10 @@ L'ordre compte, à l'envers de la création : AWS refuse de supprimer un securit
 cd ~/byte-layers/ansible/ec2 && cat > teardown.yml <<'EOF'
 - name: Détruire les machines web sur AWS
   hosts: localhost
+  connection: local
   gather_facts: false
+  vars:
+    ansible_python_interpreter: "{{ ansible_playbook_python }}"
   vars_files:
     - aws.yml
   tasks:
@@ -41,6 +44,7 @@ EOF
 
 | Tâche | Ce qu'elle fait |
 |---|---|
+| `connection: local`, `ansible_python_interpreter` | comme dans `provision.yml` : les tâches tournent sur votre poste, sans SSH, avec le Python qui a boto3 |
 | `filters` sur `tag:Name` | retrouve **toutes** les machines de ce nom, une ou deux ; les guillemets sont nécessaires, la clé contient `:` |
 | `state: absent` | l'état voulu inverse : la ressource ne doit plus exister |
 | `wait: true` | attend que les machines soient détruites, sans quoi le security group serait encore utilisé |

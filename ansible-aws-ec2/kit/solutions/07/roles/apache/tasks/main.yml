@@ -6,6 +6,11 @@
     name: "{{ apache_packages }}"
     state: present
 
+- name: Installer par pip ce que la distribution n'a pas en paquet
+  ansible.builtin.pip:
+    name: "{{ apache_pip_packages }}"
+  when: apache_pip_packages | length > 0
+
 - name: Créer le compte admin
   community.general.htpasswd:
     path: "{{ htpasswd_path }}"

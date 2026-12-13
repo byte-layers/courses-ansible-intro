@@ -3,7 +3,7 @@ title: "06 - À vous : deux machines"
 description: "Partie moins guidée : passer de une à deux machines web en changeant une seule valeur, les retrouver dans l'inventaire dynamique, les configurer avec le même playbook et vérifier que les deux servent la page."
 ---
 
-Les étapes précédentes ont tout montré : créer, retrouver, configurer. Ici, seule la consigne est donnée. Cette étape est un **objectif**, la moins guidée du lab.
+Les étapes précédentes ont tout montré : créer, retrouver, configurer. Ici, seule la consigne est donnée. C'est l'étape la moins guidée du lab.
 
 ## 06.1 - Passer à deux serveurs web
 
@@ -29,7 +29,10 @@ Dans `provision.yml`, la tâche « Créer la machine » demande deux machines : 
 ```yaml
 - name: Créer la machine web sur AWS
   hosts: localhost
+  connection: local
   gather_facts: false
+  vars:
+    ansible_python_interpreter: "{{ ansible_playbook_python }}"
   vars_files:
     - aws.yml
   tasks:

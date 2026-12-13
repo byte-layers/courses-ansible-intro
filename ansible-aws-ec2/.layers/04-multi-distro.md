@@ -3,7 +3,7 @@ title: "04 - Rendre le rôle apache multi-distribution"
 description: "Ranger les noms propres à chaque famille de système (paquets, service, chemins, groupe) dans vars/Debian.yml et vars/RedHat.yml, trouver ceux d'Amazon Linux dans la documentation d'AWS, puis les charger avec include_vars selon le fact os_family."
 ---
 
-Le rôle `apache` a été écrit pour Debian : `apt`, le paquet `apache2`, le dossier `/etc/apache2`. Amazon Linux est de la famille **RedHat** : `dnf`, d'autres noms de paquet, de service et de dossier. On ne réécrit pas le rôle : on sort ces noms dans un fichier de variables par famille, chargé selon les facts. Cette étape est un **objectif** : le rôle est le seul fichier repris du lab précédent qui change.
+Le rôle `apache` a été écrit pour Debian : `apt`, le paquet `apache2`, le dossier `/etc/apache2`. Amazon Linux est de la famille **RedHat** : `dnf`, d'autres noms de paquet, de service et de dossier. On ne réécrit pas le rôle : on sort ces noms dans un fichier de variables par famille, chargé selon les facts. Le rôle est le seul fichier repris du lab précédent qui change.
 
 ## 04.1 - Demander sa famille à la machine
 
@@ -35,7 +35,7 @@ questions:
 
 <!-- goal: configure -->
 
-Le rôle a besoin de six noms qui changent d'une famille à l'autre. Ceux de Debian sont ceux du lab précédent :
+Le rôle a besoin de sept valeurs qui changent d'une famille à l'autre. Ceux de Debian sont ceux du lab précédent :
 
 ```exec
 cd ~/byte-layers/ansible/ec2 && mkdir -p roles/apache/vars && cat > roles/apache/vars/Debian.yml <<'EOF'
@@ -48,34 +48,38 @@ apache_site_path: /etc/apache2/sites-available/000-default.conf
 apache_group: www-data
 htpasswd_path: /etc/apache2/.htpasswd
 apache_configtest: apache2ctl configtest
+apache_pip_packages: []
 EOF
 ```
 
 | Variable | Ce qu'elle nomme |
 |---|---|
 | `apache_packages` | les paquets à installer ; `python3-passlib` sert au module `htpasswd` |
+| `apache_pip_packages` | ce qui s'installe par `pip` faute de paquet de la distribution ; rien sous Debian |
 | `apache_service` | le service à démarrer et à recharger |
 | `apache_site_path` | le fichier de configuration du site |
 | `apache_group` | le groupe sous lequel tourne Apache, qui doit pouvoir lire le fichier des comptes |
 | `htpasswd_path` | le fichier des comptes |
 | `apache_configtest` | la commande qui fait vérifier sa configuration par Apache |
 
-Pour Amazon Linux, quatre valeurs sont données ; deux sont à trouver dans le tutoriel d'AWS qui installe Apache sur Amazon Linux 2023.
+Pour Amazon Linux, cinq valeurs sont données ; deux sont à trouver dans le tutoriel d'AWS qui installe Apache sur Amazon Linux 2023.
 
 🚧 **À compléter** : écrivez `~/byte-layers/ansible/ec2/roles/apache/vars/RedHat.yml` avec ce contenu, et remplacez chaque `____`.
 
 ```yaml
 apache_packages:
   - "____" # le paquet Apache : commande dnf install, Step 1 du tutoriel
-  - python3-passlib
+  - python3-pip
 apache_service: httpd
 apache_site_path: /etc/httpd/conf.d/site.conf
 apache_group: "____" # le groupe d'Apache : commande usermod, Step 1
 htpasswd_path: /etc/httpd/.htpasswd
 apache_configtest: apachectl configtest
+apache_pip_packages:
+  - passlib
 ```
 
-Sur Amazon Linux, `curl` est déjà là, dans une version minimale qu'il vaut mieux ne pas remplacer : il n'est pas dans la liste.
+Sur Amazon Linux, `curl` est déjà là, dans une version minimale qu'il vaut mieux ne pas remplacer : il n'est pas dans la liste. Et `passlib` n'y a pas de paquet : on installe `pip`, le gestionnaire de paquets de Python, qui l'installera.
 
 📖 [AWS : installer un serveur LAMP sur Amazon Linux 2023, préparer le serveur](https://docs.aws.amazon.com/linux/al2023/ug/ec2-lamp-amazon-linux-2023.html#prepare-lamp-server-2023) · [les permissions des fichiers](https://docs.aws.amazon.com/linux/al2023/ug/ec2-lamp-amazon-linux-2023.html#setting-file-permissions-2023) · [Les variables d'un rôle : vars/](https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_reuse_roles.html#role-directory-structure)
 
@@ -85,12 +89,14 @@ Sur Amazon Linux, `curl` est déjà là, dans une version minimale qu'il vaut mi
 ```yaml
 apache_packages:
   - httpd
-  - python3-passlib
+  - python3-pip
 apache_service: httpd
 apache_site_path: /etc/httpd/conf.d/site.conf
 apache_group: apache
 htpasswd_path: /etc/httpd/.htpasswd
 apache_configtest: apachectl configtest
+apache_pip_packages:
+  - passlib
 ```
 ````
 
@@ -107,7 +113,7 @@ echo "Les variables des deux familles sont écrites."
 
 <!-- goal: configure -->
 
-Les tâches du rôle changent en trois points : elles chargent le bon fichier en premier, avec `include_vars` et le fact `os_family` ; elles installent par `ansible.builtin.package`, qui choisit `apt` ou `dnf` tout seul ; et chaque nom écrit en dur devient sa variable. Remplacez les tâches :
+Les tâches du rôle changent en quatre points : elles chargent le bon fichier en premier, avec `include_vars` et le fact `os_family` ; elles installent par `ansible.builtin.package`, qui choisit `apt` ou `dnf` tout seul ; une tâche `pip` installe `apache_pip_packages`, seulement si la liste n'est pas vide (`when`) ; et chaque nom écrit en dur devient sa variable. Remplacez les tâches :
 
 ```exec
 cd ~/byte-layers/ansible/ec2 && cat > roles/apache/tasks/main.yml <<'EOF'
@@ -118,6 +124,11 @@ cd ~/byte-layers/ansible/ec2 && cat > roles/apache/tasks/main.yml <<'EOF'
   ansible.builtin.package:
     name: "{{ apache_packages }}"
     state: present
+
+- name: Installer par pip ce que la distribution n'a pas en paquet
+  ansible.builtin.pip:
+    name: "{{ apache_pip_packages }}"
+  when: apache_pip_packages | length > 0
 
 - name: Créer le compte admin
   community.general.htpasswd:
@@ -193,7 +204,7 @@ EOF
 
 Le template du site, lui, ne change pas : il utilise déjà `htpasswd_path` depuis le lab précédent.
 
-📖 [Le module include_vars](https://docs.ansible.com/ansible/latest/collections/ansible/builtin/include_vars_module.html) · [Le module package](https://docs.ansible.com/ansible/latest/collections/ansible/builtin/package_module.html)
+📖 [Le module include_vars](https://docs.ansible.com/ansible/latest/collections/ansible/builtin/include_vars_module.html) · [Le module package](https://docs.ansible.com/ansible/latest/collections/ansible/builtin/package_module.html) · [Le module pip](https://docs.ansible.com/ansible/latest/collections/ansible/builtin/pip_module.html)
 
 ⚖️ Les variables de `vars/` passent avant celles de `group_vars` : un projet ne peut plus changer la liste des paquets. C'est voulu pour des noms qui décrivent le système ; pour laisser le projet ajouter des paquets, on combinerait deux listes, `apache_packages + web_packages`, la seconde dans `defaults/`.
 

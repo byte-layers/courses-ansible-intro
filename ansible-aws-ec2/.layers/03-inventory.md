@@ -3,7 +3,7 @@ title: "03 - Retrouver la machine par un inventaire dynamique"
 description: "Écrire aws_ec2.yml, un inventaire qui demande à AWS vos machines étiquetées Role=web, l'afficher avec ansible-inventory --graph, pinguer la machine en SSH, puis voir les groupes changer avec keyed_groups."
 ---
 
-L'adresse de la machine change à chaque création. Plutôt que de la recopier dans un `inventory.ini`, on demande à AWS la liste des machines à chaque lancement : c'est un **inventaire dynamique**. Cette étape est un **objectif**, suivi d'une expérience.
+L'adresse de la machine change à chaque création. Plutôt que de la recopier dans un `inventory.ini`, on demande à AWS la liste des machines à chaque lancement : c'est un **inventaire dynamique**.
 
 ## 03.1 - Écrire l'inventaire aws_ec2.yml
 
@@ -24,7 +24,7 @@ filters:
 hostnames:
   - ip-address
 keyed_groups:
-  - key: tags.Role
+  - key: ec2_tags.Role
     prefix: ""
     separator: ""
 ```
@@ -33,7 +33,7 @@ keyed_groups:
 |---|---|
 | `filters` | ne garde que les machines qui correspondent, avec les mêmes filtres que l'API d'EC2 : un serveur web, à vous, en marche |
 | `hostnames: [ip-address]` | nomme chaque hôte par son IP publique, qui sert aussi à le joindre |
-| `keyed_groups` | crée un groupe par valeur d'une donnée de la machine : ici, la valeur de son étiquette `Role`, sans préfixe |
+| `keyed_groups` | crée un groupe par valeur d'une donnée de la machine : ici, la valeur de son étiquette `Role`, lue dans `ec2_tags`, sans préfixe |
 
 Un fichier d'inventaire ne lit pas `aws.yml` : il est lu avant tout playbook. Votre nom s'y écrit donc une seconde fois.
 
@@ -55,7 +55,7 @@ filters:
 hostnames:
   - ip-address
 keyed_groups:
-  - key: tags.Role
+  - key: ec2_tags.Role
     prefix: ""
     separator: ""
 ```
@@ -81,7 +81,9 @@ echo "L'inventaire dynamique est écrit."
 cd ~/byte-layers/ansible/ec2 && ansible-inventory --graph
 ```
 
-La machine apparaît par son IP, dans le groupe `web` :
+La machine apparaît par son IP, dans le groupe `web`. Au-dessus, un `DEPRECATION WARNING` annonce que la variable `tags` va disparaître au profit de `ec2_tags` : l'inventaire de ce lab utilise déjà `ec2_tags`, l'avertissement ne vous concerne pas.
+
+Le graphe :
 
 ```text
 @all:

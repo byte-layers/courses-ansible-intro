@@ -3,7 +3,7 @@ title: "01 - Préparer le poste pour AWS"
 description: "Installer boto3 dans le Python d'Ansible et la collection amazon.aws, vérifier l'accès AWS, créer le dossier du projet à partir des rôles du lab précédent, et générer une clé SSH."
 ---
 
-Ansible parle à AWS par son API, depuis votre poste. Cette étape installe ce qu'il faut, vérifie l'accès, et prépare le projet. Ses deux premières sections sont des **objectifs**, la seconde avec une expérience ; les deux suivantes, des **supports**.
+Ansible parle à AWS par son API, depuis votre poste. Cette étape installe ce qu'il faut, vérifie l'accès, et prépare le projet.
 
 ## 01.1 - Installer boto3 et la collection amazon.aws
 
@@ -26,8 +26,10 @@ pipx inject ansible boto3 botocore
 Installez ensuite la collection qui contient les modules et l'inventaire AWS :
 
 ```exec
-ansible-galaxy collection install amazon.aws
+ansible-galaxy collection install 'amazon.aws>=11.2.0'
 ```
+
+La version 11.2 est la première à exposer les étiquettes d'une machine sous le nom `ec2_tags`, dont l'inventaire de l'étape 03 se sert. Si votre Ansible embarque déjà une version plus ancienne, comme le paquet Homebrew, celle que vous installez ici, dans `~/.ansible/collections`, passe devant.
 
 📖 [boto3](https://boto3.amazonaws.com/v1/documentation/api/latest/index.html) · [La collection amazon.aws : prérequis](https://docs.ansible.com/ansible/latest/collections/amazon/aws/docsite/guide_aws.html) · [pipx inject](https://pipx.pypa.io/stable/docs/#pipx-inject)
 
@@ -127,10 +129,10 @@ echo "Le projet ec2 est prêt."
 Ansible enverra à AWS la partie **publique** d'une clé SSH ; la partie privée reste sur votre poste et sert à se connecter. Générez une clé dédiée au lab :
 
 ```exec
-ssh-keygen -t ed25519 -f ~/.ssh/byte-layers-ansible -N "" -C byte-layers-ansible
+mkdir -p ~/.ssh && chmod 700 ~/.ssh && ssh-keygen -t ed25519 -f ~/.ssh/byte-layers-ansible -N "" -C byte-layers-ansible
 ```
 
-`-t ed25519` choisit l'algorithme, `-f` le fichier (la clé publique est le même nom, suivi de `.pub`), `-N ""` une clé sans phrase de passe, `-C` un commentaire qui la repère. Si le fichier existe déjà, `ssh-keygen` demande s'il doit l'écraser : répondez `n` et gardez-le.
+`mkdir -p ~/.ssh` crée le dossier des clés s'il n'existe pas encore, et `chmod 700` le réserve à vous seul, comme SSH l'attend. `-t ed25519` choisit l'algorithme, `-f` le fichier (la clé publique est le même nom, suivi de `.pub`), `-N ""` une clé sans phrase de passe, `-C` un commentaire qui la repère. Si le fichier existe déjà, `ssh-keygen` demande s'il doit l'écraser : répondez `n` et gardez-le.
 
 ```verify
 [ -f ~/.ssh/byte-layers-ansible ] && [ -f ~/.ssh/byte-layers-ansible.pub ] || { echo "La clé ~/.ssh/byte-layers-ansible (et .pub) n'existe pas : lancez ssh-keygen."; exit 1; }
